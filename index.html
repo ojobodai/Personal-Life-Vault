@@ -409,6 +409,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 <body>
 
 <div id="toast"></div>
+<div id="undo-bar" class="hidden" style="position:fixed;left:16px;right:16px;bottom:88px;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface3);color:var(--text);box-shadow:0 4px 20px rgba(0,0,0,.4)"><span id="undo-msg" style="font-size:13px"></span><button class="btn-ghost" style="padding:8px 16px;font-weight:700" onclick="undoDelete()">Undo</button></div>
 <div id="check-pop"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div>
 <div id="debt-sheet" class="modal-bg hidden" onclick="if(event.target===this)closeDebtSheet()">
   <div class="modal-sheet menu-sheet">
@@ -510,6 +511,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
         <option value="repay">Repayment</option>
       </select>
       <select id="edit-wallet"></select>
+      <select id="edit-towallet" aria-label="To wallet" style="display:none"></select>
     </div>
     <div class="field-row c2">
       <select id="edit-cat"></select>
@@ -537,6 +539,12 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <div class="header-actions">
         <div class="icon-btn" onclick="openMenu()" title="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
       </div>
+    </div>
+
+    <div id="backup-reminder" class="reminder hidden">
+      <div style="flex:1;min-width:0"><div class="reminder-title">Time to back up</div><div class="reminder-sub">No backup in the last 7 days.</div></div>
+      <button class="btn-ghost" onclick="exportJSON()">Back up</button>
+      <button class="btn-danger" aria-label="Remind me tomorrow" onclick="snoozeBackup()" style="font-size:16px;padding:8px">✕</button>
     </div>
 
     <div id="log-reminder" class="reminder hidden">
@@ -573,9 +581,9 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 
     <div class="month-nav">
       <button class="month-btn" onclick="changeMonth(-1)">←</button>
-      <div class="month-name" id="ledger-month"></div>
+      <div class="month-name" id="ledger-month" role="button" tabindex="0" title="Back to this month" onclick="goToday()" style="cursor:pointer"></div>
       <button class="month-btn" onclick="changeMonth(1)">→</button>
-      <button class="btn-ghost" onclick="goToday()" style="padding:6px 12px;font-size:11px">Today</button>
+      
     </div>
 
     <div style="display:flex;align-items:center;margin:8px 0">
@@ -759,7 +767,7 @@ let walletsDb=JSON.parse(localStorage.getItem(WALLET_KEY))||DEFAULT_WALLETS;
 let viewDate=new Date(), activeTab='all', activeWallet='all', isBlurred=true, currentScreen='log';
 
 const CATS={
-  expense:["Food & Drinks","Transport","Housing & Utilities","Health","Communication","Clothing & Personal Care","Education","Entertainment","Family & Relationships","Offering & Tithes","Business Expense","Bank & Fees","Savings & Investment","Other Expense"],
+  expense:["Food","Transport","Bills","Health","Education","Family & Gifts Out","Offering & Tithes","Data & Airtime","Savings","Other"],
   income:["Salary / Wages","Business Revenue","Freelance / Side Hustle","Investment Return","Gift Received","Debt Recovery","Other Income"],
   transfer:["Wallet Move"], lend:["Loan Given Out"], repay:["Loan Repayment"]
 };
@@ -823,7 +831,7 @@ function catIcon(e){
   else if(e.type==='lend'||e.type==='repay'||e.type==='writeoff')k='coin';
   else if(/food|drink|meal|grocer|eat/.test(c))k='food';
   else if(/transport|travel|fuel|ride|bus|car/.test(c))k='transport';
-  else if(/hous|rent|utilit|electric|water/.test(c))k='home';
+  else if(/bill|hous|rent|utilit|electric|water/.test(c))k='home';
   else if(/health|medic|hospital|pharm/.test(c))k='health';
   else if(/communic|airtime|data|phone|internet/.test(c))k='phone';
   else if(/cloth|personal|beauty|hair/.test(c))k='shirt';
@@ -992,7 +1000,13 @@ function dayLabel(ds){
   });
 })();
 
-function deleteEntry(id){if(!confirm('Delete this record?'))return;db=db.filter(e=>e.id!==id);save();toast('Deleted');}
+function deleteEntry(id){
+  const e=db.find(x=>x.id===id);if(!e)return;
+  const pair=e.isTransfer?transferPair(e):null;
+  if(!confirm(pair?`Delete this ${fmt(e.amt)} transfer from both wallets?`:`Delete "${e.desc}" (${fmt(e.amt)})?`))return;
+  keepForUndo();
+  db=db.filter(x=>x!==e&&x!==pair);save();offerUndo('Record deleted');
+}
 
 function setTab(tab){
   activeTab=tab;
@@ -1006,7 +1020,7 @@ function setWallet(wallet){
   renderLedger();
 }
 
-function changeMonth(d){viewDate.setMonth(viewDate.getMonth()+d);renderAll();}
+function changeMonth(d){viewDate.setDate(1);viewDate.setMonth(viewDate.getMonth()+d);renderAll();}
 function goToday(){viewDate=new Date();renderAll();}
 
 function toggleBlur(){
@@ -1077,7 +1091,7 @@ function openCatsModal(){renderCatsMgr();document.getElementById('cats-modal').c
 function closeCatsModal(){document.getElementById('cats-modal').classList.add('hidden');}
 
 function renderCatsMgr(){
-  document.getElementById('cats-list').innerHTML=CATS.expense.map(c=>`<div class="wallet-mgr-row"><div style="flex:1;font-size:13px;font-weight:600">${esc(c)}</div><button class="btn-danger" onclick="removeCat('${esc(c)}')">✕</button></div>`).join('');
+  document.getElementById('cats-list').innerHTML=CATS.expense.map((c,i)=>`<div class="wallet-mgr-row"><div style="flex:1;font-size:13px;font-weight:600">${esc(c)}</div><button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="renameCat(${i})">Edit</button><button class="btn-danger" style="color:var(--red);font-size:12px" onclick="removeCat(CATS.expense[${i}])">Delete</button></div>`).join('');
 }
 
 function refreshCatsEverywhere(){
@@ -1095,9 +1109,10 @@ function addCat(){
 }
 
 function removeCat(name){
-  if(!confirm(`Remove "${name}"? It won't show up when logging expenses or setting budgets. Past records keep it.`))return;
+  if(!confirm(`Remove "${name}"? It won't show up when logging expenses. Past records keep it.`))return;
+  keepForUndo();
   CATS.expense=CATS.expense.filter(c=>c!==name);
-  saveCatsStore();renderCatsMgr();refreshCatsEverywhere();toast('Removed');
+  saveCatsStore();renderCatsMgr();refreshCatsEverywhere();offerUndo('Category deleted');
 }
 
 function resetCats(){
@@ -1115,15 +1130,15 @@ function resetCats(){
 
 
 function computeLoans(){
-  const map={},wallet={};
+  const map={},wallet={},ids={};
   const keyOf=(d,re)=>(d||'').replace(re,'').trim();
   const items=db.filter(e=>e.type==='lend'||e.type==='repay'||e.type==='writeoff').slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
   const match=k=>{if(k in map)return k;const l=k.toLowerCase();return Object.keys(map).find(x=>x.toLowerCase()===l)||Object.keys(map).find(kk=>k.includes(kk)||kk.includes(k));};
   items.forEach(e=>{
-    if(e.type==='lend'){const k=keyOf(e.desc,/^LENT:\s*/i);map[k]=(map[k]||0)+e.amt;wallet[k]=e.wallet;}
-    else{const k=match(keyOf(e.desc,/^(REPAY|WRITEOFF):\s*/i));if(k)map[k]=Math.max(0,map[k]-e.amt);}
+    if(e.type==='lend'){const k=keyOf(e.desc,/^LENT:\s*/i);map[k]=(map[k]||0)+e.amt;wallet[k]=e.wallet;(ids[k]=ids[k]||[]).push(e.id);}
+    else{const k=match(keyOf(e.desc,/^(REPAY|WRITEOFF):\s*/i));if(k){map[k]=Math.max(0,map[k]-e.amt);ids[k].push(e.id);}}
   });
-  return {map,wallet};
+  return {map,wallet,ids};
 }
 
 
@@ -1155,7 +1170,7 @@ function renderWallets(){
   document.getElementById('loans-total').innerText=fmt(totalLoans);
   if(!outstanding.length){loansEl.innerHTML='';loansEmpty.classList.remove('hidden');return;}
   loansEmpty.classList.add('hidden');
-  loansEl.innerHTML=outstanding.map(([name,amt],i)=>`<div class="loan-row"><div style="min-width:0"><div style="font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div><div style="font-size:12px;color:var(--muted)">Outstanding</div></div><div style="font-size:16px;color:var(--amber);font-weight:600;align-self:center">${fmt(amt)}</div><div class="loan-btns"><button class="btn-ghost" onclick="openLoanPayment(${i})">Log Payment</button><button class="btn-ghost" style="color:var(--red)" onclick="openCancelDebt(${i})">Cancel Debt</button></div></div>`).join('');
+  loansEl.innerHTML=outstanding.map(([name,amt],i)=>`<div class="loan-row"><div style="min-width:0"><div style="font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div><div style="font-size:12px;color:var(--muted)">Outstanding</div></div><div style="font-size:16px;color:var(--amber);font-weight:600;align-self:center">${fmt(amt)}</div><div class="loan-btns"><button class="btn-ghost" onclick="renameLoan(${i})">Edit Name</button><button class="btn-ghost" onclick="openLoanPayment(${i})">Log Payment</button><button class="btn-ghost" style="color:var(--red)" onclick="openCancelDebt(${i})">Cancel Debt</button></div></div>`).join('');
 }
 
 function openLoanPayment(i){
@@ -1197,9 +1212,10 @@ function confirmCancelDebt(mode){
 }
 
 function exportJSON(){
-  const blob=new Blob([JSON.stringify({transactions:db,freeBenefits:fbDb,exportDate:new Date().toISOString()},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({transactions:db,freeBenefits:fbDb,wallets:walletsDb,categories:CATS.expense,exportDate:new Date().toISOString()},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`hub_finapp_${new Date().toISOString().split('T')[0]}.json`;a.click();URL.revokeObjectURL(a.href);
-  toast('Exported JSON ✓');
+  try{localStorage.setItem('hub_finapp_last_backup',Date.now());}catch(e){}
+  updateBackupReminder();toast('Backup saved ✓');
 }
 
 function exportCSV(){
@@ -1226,6 +1242,9 @@ function doImport(){
     if(!newDb||!newDb.length)throw new Error('No valid transactions found');
     if(!newDb.every(t=>t.hasOwnProperty('amt')&&t.hasOwnProperty('date')&&t.hasOwnProperty('type')))throw new Error('Invalid format');
     db=newDb;if(newFb)fbDb=newFb;
+    if(parsed.wallets&&parsed.wallets.length){walletsDb=parsed.wallets;saveWallets();rebuildWalletDropdowns();}
+    if(parsed.categories&&parsed.categories.length){CATS.expense=parsed.categories;saveCatsStore();refreshCatsEverywhere();}
+    migrateCats();refreshCatsEverywhere();
     localStorage.setItem(DB_KEY,JSON.stringify(db));localStorage.setItem(FB_KEY,JSON.stringify(fbDb));
     closeImport();renderAll();toast(`Imported ${db.length} records ✓`);
   }catch(err){
@@ -1252,7 +1271,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateRemi
 
 function setLogDate(){const el=document.getElementById('log-date');if(el)el.innerText=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
 function renderAll(){setLogDate();
-  renderLedger();updateReminder();
+  renderLedger();updateReminder();updateBackupReminder();
   if(currentScreen==='overview')renderOverview();
   if(currentScreen==='wallets')renderWallets();
 }
@@ -1308,7 +1327,7 @@ function renderWalletMgr(){
     const dot=`<div class="wallet-dot" style="background:${esc(w.color)}"></div>`;
     const cancel=`<button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="setWalletAction()">Cancel</button>`;
     if(walletAction&&walletAction.i===i&&walletAction.mode==='edit')
-      return `<div class="wallet-mgr-row">${dot}<input type="text" id="edit-wallet-name" value="${esc(w.name).replace(/"/g,'&quot;')}" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')renameWallet(${i})"><button class="btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--green)" onclick="renameWallet(${i})">Save</button>${cancel}</div>`;
+      return `<div class="wallet-mgr-row">${dot}<input type="text" id="edit-wallet-name" value="${esc(w.name).replace(/"/g,'&quot;')}" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')renameWallet(${i})"><input type="color" id="edit-wallet-color" aria-label="Wallet colour" value="${esc(w.color)}" style="width:40px;height:36px;padding:2px"><button class="btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--green)" onclick="renameWallet(${i})">Save</button>${cancel}</div>`;
     if(walletAction&&walletAction.i===i&&walletAction.mode==='delete')
       return `<div class="wallet-mgr-row" style="flex-wrap:wrap"><div style="width:100%;font-size:12px">“${esc(w.name)}” has records. Move them to:</div><select id="move-wallet-to" style="flex:1;min-width:0">${walletsDb.filter((_,j)=>j!==i).map(o=>`<option>${esc(o.name)}</option>`).join('')}</select><button class="btn-danger" onclick="deleteWallet(${i},document.getElementById('move-wallet-to').value)">Move &amp; delete</button>${cancel}</div>`;
     return `<div class="wallet-mgr-row">${dot}<div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${esc(w.name)}</div><button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="setWalletAction(${i},'edit')">Edit</button>${walletsDb.length>1?`<button class="btn-danger" style="color:var(--red);font-size:12px" onclick="removeWallet(${i})">Delete</button>`:''}</div>`;
@@ -1339,7 +1358,9 @@ function renameWallet(i){
   const name=document.getElementById('edit-wallet-name').value.trim();
   if(!name){toast('Enter wallet name');return;}
   if(walletsDb.some((w,j)=>j!==i&&w.name.toLowerCase()===name.toLowerCase())){toast('Wallet already exists');return;}
-  walletsDb[i]={...walletsDb[i],name};
+  const color=document.getElementById('edit-wallet-color').value;
+  if(!confirm(name===old?`Save the new colour for "${old}"?`:`Rename "${old}" to "${name}"? Its past records move with it.`))return;
+  walletsDb[i]={name,color};
   moveWalletRecords(old,name);
   saveWallets();walletAction=null;renderWalletMgr();rebuildWalletDropdowns();save();
   toast('Wallet updated ✓');
@@ -1364,11 +1385,13 @@ function removeWallet(i){
 
 function deleteWallet(i,moveTo){
   const name=walletsDb[i].name;
+  if(moveTo&&!confirm(`Delete "${name}" and move its records to "${moveTo}"?`))return;
+  keepForUndo();
   if(moveTo)moveWalletRecords(name,moveTo);
   if(activeWallet===name)activeWallet='all';
   walletsDb.splice(i,1);saveWallets();walletAction=null;renderWalletMgr();rebuildWalletDropdowns();
   setWallet(activeWallet);save();
-  toast(`Deleted "${name}"`);
+  offerUndo(`Deleted "${name}"`);
 }
 
 // ── EDIT TRANSACTION ────────────────────────────────────────────────────────
@@ -1382,7 +1405,9 @@ function buildEditCatDrop(type){
 function onEditTypeChange(){buildEditCatDrop(document.getElementById('edit-type').value);}
 
 function openEdit(id){
-  const e=db.find(x=>x.id===id);if(!e||e.isTransfer)return;
+  const e=db.find(x=>x.id===id);if(!e)return;
+  if(e.isTransfer){openTransferEdit(e);return;}
+  setEditMode(false);
   document.getElementById('edit-id').value=id;
   document.getElementById('edit-type').value=e.type;
   buildEditCatDrop(e.type);
@@ -1401,10 +1426,12 @@ function closeEdit(){document.getElementById('edit-modal').classList.add('hidden
 function saveEdit(){
   const id=parseInt(document.getElementById('edit-id').value);
   const idx=db.findIndex(e=>e.id===id);if(idx===-1)return;
+  if(db[idx].isTransfer){saveTransferEdit(db[idx]);return;}
   const amt=parseFloat(document.getElementById('edit-amt').value);
   const date=document.getElementById('edit-date').value;
   if(!amt||amt<=0){toast('Enter valid amount');return;}
   if(!date){toast('Select date');return;}
+  if(!confirm(`Save changes to "${db[idx].desc}"? It will be ${fmt(amt)} on ${date}.`))return;
   db[idx]={...db[idx],
     type:document.getElementById('edit-type').value,
     wallet:document.getElementById('edit-wallet').value,
@@ -1490,7 +1517,95 @@ function handlePinSetupFull(){
   }
 }
 
+// ── EDITING, UNDO, BACKUP ────────────────────────────────────────────────────
+function setEditMode(transfer){
+  ['edit-type','edit-cat','edit-desc'].forEach(id=>document.getElementById(id).style.display=transfer?'none':'');
+  document.getElementById('edit-towallet').style.display=transfer?'':'none';
+}
+function transferPair(e){
+  const step=e.type==='expense'?1:-1;
+  return db.find(x=>x.isTransfer&&x.type!==e.type&&x.id===e.id+step);
+}
+function openTransferEdit(e){
+  const pair=transferPair(e);
+  if(!pair){toast('The other half of this transfer is missing');return;}
+  const out=e.type==='expense'?e:pair,into=out===e?pair:e;
+  const opts=walletsDb.map(w=>`<option value="${esc(w.name)}">${esc(w.name)}</option>`).join('');
+  const from=document.getElementById('edit-wallet'),to=document.getElementById('edit-towallet');
+  from.innerHTML=opts;to.innerHTML=opts;from.value=out.wallet;to.value=into.wallet;
+  document.getElementById('edit-id').value=out.id;
+  document.getElementById('edit-amt').value=out.amt;
+  document.getElementById('edit-date').value=out.date;
+  setEditMode(true);
+  document.getElementById('edit-modal').classList.remove('hidden');
+}
+function saveTransferEdit(out){
+  const into=transferPair(out);
+  const from=document.getElementById('edit-wallet').value,to=document.getElementById('edit-towallet').value;
+  const amt=parseFloat(document.getElementById('edit-amt').value),date=document.getElementById('edit-date').value;
+  if(!amt||amt<=0){toast('Enter valid amount');return;}
+  if(!date){toast('Select date');return;}
+  if(from===to){toast('Pick two different wallets');return;}
+  if(!confirm(`Save transfer of ${fmt(amt)} from ${from} to ${to}?`))return;
+  Object.assign(out,{wallet:from,amt,date,desc:`Transfer to ${to}`});
+  Object.assign(into,{wallet:to,amt,date,desc:`Transfer from ${from}`});
+  save();closeEdit();toast('Updated ✓');
+}
+function renameCat(i){
+  const old=CATS.expense[i];
+  const name=(prompt('New category name',old)||'').trim();
+  if(!name||name===old)return;
+  if(CATS.expense.some((c,j)=>j!==i&&c.toLowerCase()===name.toLowerCase())){toast('That category already exists');return;}
+  if(!confirm(`Rename "${old}" to "${name}"? Past expenses move with it.`))return;
+  CATS.expense[i]=name;
+  db.forEach(e=>{if(e.type==='expense'&&e.cat===old){e.cat=name;if(e.desc===old)e.desc=name;}});
+  saveCatsStore();renderCatsMgr();refreshCatsEverywhere();save();toast('Category updated ✓');
+}
+function renameLoan(i){
+  const old=window._loans[i][0];
+  const name=(prompt("Borrower's name",old)||'').trim();
+  if(!name||name===old)return;
+  const LN=computeLoans();
+  const merge=name in LN.map?` "${name}" already exists, so their loans will be combined.`:'';
+  if(!confirm(`Rename "${old}" to "${name}" on all their loan records?${merge}`))return;
+  const ids=new Set(LN.ids[old]);
+  db.forEach(e=>{if(ids.has(e.id))e.desc=((e.desc||'').match(/^(LENT|REPAY|WRITEOFF):\s*/i)||[''])[0]+name;});
+  save();toast('Name updated ✓');
+}
+let undoState=null,undoTimer=null;
+function keepForUndo(){undoState=JSON.stringify({db,walletsDb,cats:CATS.expense});}
+function offerUndo(msg){
+  document.getElementById('undo-msg').innerText=msg;
+  document.getElementById('undo-bar').classList.remove('hidden');
+  clearTimeout(undoTimer);undoTimer=setTimeout(hideUndo,8000);
+}
+function hideUndo(){document.getElementById('undo-bar').classList.add('hidden');undoState=null;}
+function undoDelete(){
+  if(!undoState)return;
+  const u=JSON.parse(undoState);
+  db=u.db;walletsDb=u.walletsDb;CATS.expense=u.cats;
+  saveWallets();saveCatsStore();rebuildWalletDropdowns();refreshCatsEverywhere();
+  walletAction=null;renderWalletMgr();renderCatsMgr();save();hideUndo();toast('Restored ✓');
+}
+function updateBackupReminder(){
+  let last=0,snooze='';
+  try{last=+localStorage.getItem('hub_finapp_last_backup')||0;snooze=localStorage.getItem('hub_backup_snoozed');}catch(e){}
+  const due=db.length&&Date.now()-last>=7*86400000&&snooze!==localToday();
+  document.getElementById('backup-reminder').classList.toggle('hidden',!due);
+}
+function snoozeBackup(){try{localStorage.setItem('hub_backup_snoozed',localToday());}catch(e){}updateBackupReminder();}
+
+// Move the old default categories to the new shorter set
+const CAT_MOVES={"Food & Drinks":"Food","Housing & Utilities":"Bills","Bank & Fees":"Bills","Communication":"Data & Airtime","Family & Relationships":"Family & Gifts Out","Savings & Investment":"Savings","Clothing & Personal Care":"Other","Entertainment":"Other","Business Expense":"Other","Other Expense":"Other"};
+function migrateCats(){
+  db.forEach(e=>{const to=e.type==='expense'&&!e.isTransfer&&CAT_MOVES[e.cat];if(to){if(e.desc===e.cat)e.desc=to;e.cat=to;}});
+  const own=CATS.expense.filter(c=>!CAT_MOVES[c]&&!DEFAULT_EXPENSE_CATS.includes(c));
+  CATS.expense=[...DEFAULT_EXPENSE_CATS,...own];
+  localStorage.setItem(DB_KEY,JSON.stringify(db));saveCatsStore();
+}
+
 // INIT
+if(!localStorage.getItem('hub_finapp_cats_v2')){migrateCats();localStorage.setItem('hub_finapp_cats_v2','1');}
 rebuildWalletDropdowns();
 buildCatDrop('expense');onTypeChange();renderAll();
 initPin();

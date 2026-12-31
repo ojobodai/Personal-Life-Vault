@@ -571,14 +571,6 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <button class="btn-primary" onclick="saveEntry()">Save Record</button>
     </div>
 
-    <div class="tab-row">
-      <div class="tab-pill active" id="tab-all" onclick="setTab('all')">All</div>
-      <div class="tab-pill" id="tab-income" onclick="setTab('income')">Income</div>
-      <div class="tab-pill" id="tab-expense" onclick="setTab('expense')">Expense</div>
-      <div class="tab-pill" id="tab-transfer" onclick="setTab('transfer')">Transfers</div>
-      <div class="tab-pill" id="tab-lend" onclick="setTab('lend')">Loans</div>
-    </div>
-
     <div class="month-nav">
       <button class="month-btn" onclick="changeMonth(-1)">←</button>
       <div class="month-name" id="ledger-month"></div>
@@ -586,13 +578,14 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <button class="btn-ghost" onclick="goToday()" style="padding:6px 12px;font-size:11px">Today</button>
     </div>
 
-    <div style="display:flex;align-items:center">
-      <select id="ledger-wallet" aria-label="Filter by wallet" onchange="setWallet(this.value)" style="width:auto;max-width:45%;padding-left:12px;margin-left:12px;flex-shrink:0"><option value="all">All Wallets</option></select>
-      <div class="search-wrap" style="flex:1;min-width:0">
+    <div style="display:flex;align-items:center;margin:8px 0">
+      <select id="ledger-wallet" aria-label="Filter by wallet" onchange="setWallet(this.value)" style="width:auto;flex-shrink:0;padding:0 8px;height:42px;font-size:13px;max-width:32%;margin-left:12px"><option value="all">All Wallets</option></select>
+      <div class="search-wrap" style="flex:1;min-width:0;margin:0 8px;padding:0">
       
       <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="ledger-search" placeholder="Search transactions…" oninput="renderLedger()">
+      <input type="text" id="ledger-search" placeholder="Search…" oninput="renderLedger()">
     </div>
+      <select id="ledger-type" aria-label="Filter by type" onchange="setTab(this.value)" style="width:auto;flex-shrink:0;padding:0 8px;height:42px;font-size:13px;max-width:32%;margin-right:12px"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfers</option><option value="lend">Loans</option></select>
     </div>
 
     <div class="card" style="padding:0 18px">
@@ -630,22 +623,6 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <div class="metric-box">
         <div class="metric-label">Net</div>
         <div class="metric-val blurred" id="ov-net">₵0</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;align-items:center;gap:18px">
-        <div class="ring">
-          <svg width="96" height="96" viewBox="0 0 96 96">
-            <circle cx="48" cy="48" r="40" fill="none" stroke="var(--surface3)" stroke-width="9"/>
-            <circle id="ov-eff-bar" cx="48" cy="48" r="40" fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 48 48)"/>
-          </svg>
-          <div class="ring-center" id="ov-eff-pct">0%</div>
-        </div>
-        <div style="flex:1;min-width:0">
-          <div class="card-title" style="margin-bottom:6px"><span>Money Efficiency</span></div>
-          <div id="ov-eff-note" style="font-size:13px;color:var(--muted);line-height:1.45">Percentage of income retained this month</div>
-        </div>
       </div>
     </div>
 
@@ -1019,8 +996,7 @@ function deleteEntry(id){if(!confirm('Delete this record?'))return;db=db.filter(
 
 function setTab(tab){
   activeTab=tab;
-  document.querySelectorAll('.tab-pill[id^="tab-"]').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('ledger-type').value=tab;
   renderLedger();
 }
 
@@ -1044,17 +1020,9 @@ function renderOverview(){
   const income=monthly.filter(e=>e.type==='income'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
   const expense=monthly.filter(e=>e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
   const net=income-expense;
-  const eff=income>0?(net/income)*100:(expense>0?-100:0);
   document.getElementById('ov-month-label').innerText=viewDate.toLocaleString('default',{month:'long',year:'numeric'});
   countTo('ov-income',income);countTo('ov-expense',expense);countTo('ov-net',net);
   document.getElementById('ov-net').style.color=net>=0?'var(--green)':'var(--red)';
-  const effPct=document.getElementById('ov-eff-pct'),effBar=document.getElementById('ov-eff-bar'),effNote=document.getElementById('ov-eff-note');
-  const effNeg=eff<0;
-  effPct.innerText=(effNeg?'−':'')+Math.abs(eff).toFixed(0)+'%';
-  effPct.style.color=effNeg?'var(--red)':'var(--text)';
-  effBar.style.strokeDashoffset=251.33*(1-Math.min(100,Math.abs(eff))/100);
-  effBar.style.stroke=effNeg?'var(--red)':'var(--text)';
-  effNote.innerText=income<=0&&expense>0?'No income recorded this month, so you are spending from savings':(effNeg?`You spent ${fmt(expense-income)} more than you earned this month`:'Percentage of income retained this month');
   renderCatChart();renderTrend();
 }
 

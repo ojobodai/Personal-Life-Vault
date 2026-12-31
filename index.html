@@ -668,7 +668,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
    <div class="nw-hero" onclick="toggleBlur()">
       <div class="nw-label">Wallet Balance</div>
       <div class="nw-val blurred" id="wallet-balance">₵0.00</div>
-      <div class="nw-sub">Net worth, with loans owed to you: <span class="nw-val blurred" id="net-worth" style="display:inline;font-size:13px;font-weight:700;letter-spacing:0">₵0.00</span></div>
+      <div class="nw-sub">Net worth, with loans owed to you: <span class="nw-val blurred" id="net-worth" style="display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit">₵0.00</span></div>
     </div>
 
     <div class="card">
@@ -1161,7 +1161,7 @@ function renderWallets(){
   walletEl.style.color=totalBal>=0?'var(--green)':'var(--red)';
   const nwEl=document.getElementById('net-worth');
   countTo('net-worth',netWorth);
-  nwEl.style.color=netWorth>=0?'var(--green)':'var(--red)';
+  nwEl.style.color=netWorth>=0?'var(--text)':'var(--red)';
   document.getElementById('wallet-list').innerHTML=balances.map(b=>`<div class="wallet-row"><div class="wallet-dot" style="background:${WALLET_COLORS[b.name]||'#64748B'}"></div><div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${esc(b.name)}</div><div style="font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:13px;font-weight:500;color:${b.bal>=0?'var(--text)':'var(--red)'}">${b.bal<0?'−':''}${fmt(b.bal)}</div></div>`).join('');
   const spendByWallet=wallets.map(w=>({name:w,spent:db.filter(e=>mf(e)&&e.wallet===w&&e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0)})).filter(w=>w.spent>0).sort((a,b)=>b.spent-a.spent);
   const totalSpent=spendByWallet.reduce((s,w)=>s+w.spent,0);

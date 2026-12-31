@@ -507,8 +507,8 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <select id="edit-type" onchange="onEditTypeChange()">
         <option value="expense">Expense</option>
         <option value="income">Income</option>
-        <option value="lend">Lend Out</option>
-        <option value="repay">Repayment</option>
+        <option value="lend">I lent</option>
+        <option value="repay">They paid me back</option>
       </select>
       <select id="edit-wallet"></select>
       <select id="edit-towallet" aria-label="To wallet" style="display:none"></select>
@@ -564,8 +564,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
           <option value="expense">Expense</option>
           <option value="income">Income</option>
           <option value="transfer">Transfer</option>
-          <option value="lend">Lend Out</option>
-          <option value="repay">Repayment</option>
+          <option value="loan">Loan</option>
         </select>
         <select id="f-wallet"></select>
       </div>
@@ -768,7 +767,7 @@ let viewDate=new Date(), activeTab='all', activeWallet='all', isBlurred=true, cu
 
 const CATS={
   expense:["Food","Transport","Bills","Health","Education","Family & Gifts Out","Offering & Tithes","Data & Airtime","Savings","Other"],
-  income:["Salary / Wages","Business Revenue","Freelance / Side Hustle","Investment Return","Gift Received","Debt Recovery","Other Income"],
+  income:["Salary","Business","Gift","Other"],
   transfer:["Wallet Move"], lend:["Loan Given Out"], repay:["Loan Repayment"]
 };
 const CAT_KEY='hub_finapp_cats';
@@ -887,9 +886,11 @@ function onTypeChange(){
   document.getElementById('f-towallet-wrap').style.display=type==='transfer'?'block':'none';
   document.getElementById('f-desc').style.display=type==='transfer'?'none':'block';
   buildCatDrop(type);
+  document.getElementById('f-desc').placeholder=type==='loan'?"Person's name":'Description (optional)';
 }
 
 function buildCatDrop(type){
+  if(type==='loan'){document.getElementById('f-cat').innerHTML='<option value="lend">I lent</option><option value="repay">They paid me back</option>';return;}
   const cats=CATS[type]||CATS.expense;
   const sel=document.getElementById('f-cat');
   const prev=sel.value;
@@ -899,9 +900,13 @@ function buildCatDrop(type){
 
 
 function saveEntry(){
-  const type=document.getElementById('f-type').value;
+  let type=document.getElementById('f-type').value;
   const wallet=document.getElementById('f-wallet').value;
-  const cat=document.getElementById('f-cat').value;
+  let cat=document.getElementById('f-cat').value;
+  if(type==='loan'){
+    type=cat;cat=CATS[type][0];
+    if(!document.getElementById('f-desc').value.trim()){toast("Enter the person's name");return;}
+  }
   const desc=document.getElementById('f-desc').value.trim()||cat;
   const amt=parseFloat(document.getElementById('f-amt').value);
   const date=localToday();
@@ -1244,7 +1249,7 @@ function doImport(){
     db=newDb;if(newFb)fbDb=newFb;
     if(parsed.wallets&&parsed.wallets.length){walletsDb=parsed.wallets;saveWallets();rebuildWalletDropdowns();}
     if(parsed.categories&&parsed.categories.length){CATS.expense=parsed.categories;saveCatsStore();refreshCatsEverywhere();}
-    migrateCats();refreshCatsEverywhere();
+    migrateCats();migrateIncome();refreshCatsEverywhere();
     localStorage.setItem(DB_KEY,JSON.stringify(db));localStorage.setItem(FB_KEY,JSON.stringify(fbDb));
     closeImport();renderAll();toast(`Imported ${db.length} records ✓`);
   }catch(err){
@@ -1604,7 +1609,14 @@ function migrateCats(){
   localStorage.setItem(DB_KEY,JSON.stringify(db));saveCatsStore();
 }
 
+const INCOME_MOVES={"Salary / Wages":"Salary","Business Revenue":"Business","Freelance / Side Hustle":"Business","Investment Return":"Other","Gift Received":"Gift","Debt Recovery":"Other","Other Income":"Other"};
+function migrateIncome(){
+  db.forEach(e=>{const to=e.type==='income'&&!e.isTransfer&&INCOME_MOVES[e.cat];if(to){if(e.desc===e.cat)e.desc=to;e.cat=to;}});
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+}
+
 // INIT
+migrateIncome();
 if(!localStorage.getItem('hub_finapp_cats_v2')){migrateCats();localStorage.setItem('hub_finapp_cats_v2','1');}
 rebuildWalletDropdowns();
 buildCatDrop('expense');onTypeChange();renderAll();

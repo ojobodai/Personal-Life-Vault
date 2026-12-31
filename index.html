@@ -586,10 +586,13 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <button class="btn-ghost" onclick="goToday()" style="padding:6px 12px;font-size:11px">Today</button>
     </div>
 
-    <div class="search-wrap" style="display:flex;gap:8px">
-      <select id="ledger-wallet" aria-label="Filter by wallet" onchange="setWallet(this.value)" style="width:auto;max-width:45%"><option value="all">All Wallets</option></select>
+    <div style="display:flex;align-items:center">
+      <select id="ledger-wallet" aria-label="Filter by wallet" onchange="setWallet(this.value)" style="width:auto;max-width:45%;padding-left:12px;margin-left:12px;flex-shrink:0"><option value="all">All Wallets</option></select>
+      <div class="search-wrap" style="flex:1;min-width:0">
+      
       <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <input type="text" id="ledger-search" placeholder="Search transactions…" oninput="renderLedger()">
+    </div>
     </div>
 
     <div class="card" style="padding:0 18px">
@@ -646,11 +649,6 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       </div>
     </div>
 
-    <div class="card hidden" id="ov-loans-card" onclick="showScreen('wallets')" style="cursor:pointer">
-      <div class="card-title"><span>Outstanding Loans</span><strong id="ov-loans-total" style="color:var(--amber)">₵0</strong></div>
-      <div id="ov-loans-list"></div>
-    </div>
-
     <div class="card">
       <div class="card-title">
         <span>6-Month Trend</span>
@@ -680,21 +678,14 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
   <div id="screen-wallets" class="screen">
     <div class="screen-header">
       <div class="screen-title">Wallets</div>
-      <div class="screen-sub">Balances, asset map & loans</div>
+      <div class="screen-sub">Balances & loans</div>
     </div>
 
-   <div style="display: flex; gap: 12px; margin: 16px 16px 12px;">
-  <div class="nw-hero" style="flex: 1; margin: 0;" onclick="toggleBlur()">
-    <div class="nw-label">Wallet Balance</div>
-    <div class="nw-val blurred" id="wallet-balance">₵0.00</div>
-    <div class="nw-sub">Cash on hand</div>
-  </div>
-  <div class="nw-hero" style="flex: 1; margin: 0;" onclick="toggleBlur()">
-    <div class="nw-label">Net Worth</div>
-    <div class="nw-val blurred" id="net-worth">₵0.00</div>
-    <div class="nw-sub">+ loans owed to you</div>
-  </div>
-  </div>
+   <div class="nw-hero" onclick="toggleBlur()">
+      <div class="nw-label">Wallet Balance</div>
+      <div class="nw-val blurred" id="wallet-balance">₵0.00</div>
+      <div class="nw-sub">Net worth, with loans owed to you: <span class="nw-val blurred" id="net-worth" style="display:inline;font-size:13px;font-weight:700;letter-spacing:0">₵0.00</span></div>
+    </div>
 
     <div class="card">
       <div class="card-title"><span>Wallet Balances</span><button class="btn-ghost" style="padding:6px 12px;font-size:12px;color:var(--text)" onclick="openWalletModal()">Manage</button></div>
@@ -783,12 +774,9 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 </div>
 
 <script>
-const DB_KEY='hub_finapp_db', FB_KEY='hub_finapp_fb', DAILY_LIMIT_KEY='hub_finapp_daily_limits', BUDGETS_KEY='hub_finapp_budgets', QUICK_KEY='hub_finapp_quick', WALLET_KEY='hub_finapp_wallets', PIN_KEY='hub_finapp_pin';
+const DB_KEY='hub_finapp_db', FB_KEY='hub_finapp_fb', WALLET_KEY='hub_finapp_wallets', PIN_KEY='hub_finapp_pin';
 let db=JSON.parse(localStorage.getItem(DB_KEY))||[];
 let fbDb=JSON.parse(localStorage.getItem(FB_KEY))||[];
-let dailyLimits=JSON.parse(localStorage.getItem(DAILY_LIMIT_KEY))||{};
-let budgetsDb=JSON.parse(localStorage.getItem(BUDGETS_KEY))||[];
-let quickDb=JSON.parse(localStorage.getItem(QUICK_KEY))||[];
 const DEFAULT_WALLETS=[{name:'Cash',color:'#F59E0B'},{name:'MoMo',color:'#6366F1'},{name:'Stanbic',color:'#A1A1A6'},{name:'Ecobank',color:'#10B981'},{name:'Other',color:'#0EA5E9'}];
 let walletsDb=JSON.parse(localStorage.getItem(WALLET_KEY))||DEFAULT_WALLETS;
 let viewDate=new Date(), activeTab='all', activeWallet='all', isBlurred=true, currentScreen='log';
@@ -803,9 +791,6 @@ const DEFAULT_EXPENSE_CATS=[...CATS.expense];
 const savedCats=JSON.parse(localStorage.getItem(CAT_KEY));
 if(savedCats&&savedCats.length)CATS.expense=savedCats;
 const saveCatsStore=()=>localStorage.setItem(CAT_KEY,JSON.stringify(CATS.expense));
-const DAILY_EXCLUDE_KEY='hub_finapp_daily_exclude';
-let excludedDailyCats=JSON.parse(localStorage.getItem(DAILY_EXCLUDE_KEY))||[];
-const saveExcludedCats=()=>localStorage.setItem(DAILY_EXCLUDE_KEY,JSON.stringify(excludedDailyCats));
 const getWalletColors=()=>Object.fromEntries(walletsDb.map(w=>[w.name,w.color]));
 const WALLET_COLORS_STATIC={MoMo:'#6366F1',Stanbic:'#A1A1A6',Ecobank:'#10B981',Cash:'#F59E0B',Other:'#0EA5E9'};
 const CAT_COLORS=['#6366F1','#8B5CF6','#EC4899','#F59E0B','#10B981','#3B82F6','#EF4444','#14B8A6','#F97316','#A855F7','#06B6D4','#84CC16'];
@@ -814,9 +799,6 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const fmt=n=>'₵'+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const save=()=>{localStorage.setItem(DB_KEY,JSON.stringify(db));renderAll();};
 const saveFb=()=>localStorage.setItem(FB_KEY,JSON.stringify(fbDb));
-const saveDailyLimitsStore=()=>localStorage.setItem(DAILY_LIMIT_KEY,JSON.stringify(dailyLimits));
-const saveBudgets=()=>localStorage.setItem(BUDGETS_KEY,JSON.stringify(budgetsDb));
-const saveQuick=()=>localStorage.setItem(QUICK_KEY,JSON.stringify(quickDb));
 const mf=e=>{const[ey,em]=e.date.split('-');return parseInt(em)-1===viewDate.getMonth()&&parseInt(ey)===viewDate.getFullYear();};
 const ymKey=d=>`${d.getFullYear()}-${d.getMonth()}`;
 
@@ -953,28 +935,8 @@ function saveEntry(){
   showCheck();toast('Saved ✓');
 }
 
-function learnQuick(cat,desc,amt,type,wallet){
-  if(type!=='expense'&&type!=='income')return;
-  const key=`${desc}|${cat}|${wallet}`;
-  const ex=quickDb.find(q=>q.key===key);
-  if(ex){ex.count++;ex.amt=amt;}else quickDb.push({key,cat,desc,amt,type,wallet,count:1});
-  quickDb.sort((a,b)=>b.count-a.count);
-  quickDb=quickDb.slice(0,8);
-  saveQuick();renderQuick();
-}
 
-function renderQuick(){
-  const row=document.getElementById('quick-row');
-  if(!row)return;
-  if(!quickDb.length){row.innerHTML='';return;}
-  row.innerHTML=quickDb.slice(0,6).map(q=>`<div class="quick-chip" onclick="quickAdd('${esc(q.key)}')">${esc(q.desc)} · ${fmt(q.amt)}</div>`).join('');
-}
 
-function quickAdd(key){
-  const q=quickDb.find(x=>x.key===key);if(!q)return;
-  db.push({id:Date.now(),desc:q.desc,amt:q.amt,date:new Date().toISOString().split('T')[0],type:q.type,wallet:q.wallet,cat:q.cat});
-  save();toast(`Quick-added: ${q.desc}`);
-}
 
 function renderLedger(){
   const m=viewDate.getMonth(),y=viewDate.getFullYear();
@@ -1077,7 +1039,7 @@ function toggleBlur(){
 }
 
 function renderOverview(){
-  renderOverviewLoans();
+  
   const monthly=db.filter(mf);
   const income=monthly.filter(e=>e.type==='income'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
   const expense=monthly.filter(e=>e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
@@ -1134,128 +1096,14 @@ function renderTrend(){
   document.getElementById('trend-bars').innerHTML=months.map(m=>`<div class="trend-bar-group"><div style="display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;height:84px"><div style="width:40%;background:var(--green);border-radius:3px 3px 0 0;height:${Math.max(2,(m.inc/maxVal)*100)}%;opacity:0.85" title="Income ${fmt(m.inc)}"></div><div style="width:40%;background:var(--red);border-radius:3px 3px 0 0;height:${Math.max(2,(m.exp/maxVal)*100)}%;opacity:0.85" title="Expense ${fmt(m.exp)}"></div></div><span style="font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase">${m.label}</span></div>`).join('');
 }
 
-function openLimitModal(){
-  document.getElementById('limit-input').value=dailyLimits[ymKey(viewDate)]||'';
-  document.getElementById('limit-modal').classList.remove('hidden');
-}
-function closeLimitModal(){document.getElementById('limit-modal').classList.add('hidden');}
 
-function saveDailyLimit(){
-  const val=parseFloat(document.getElementById('limit-input').value);
-  if(!val||val<=0){toast('Enter a valid daily limit');return;}
-  dailyLimits[ymKey(viewDate)]=val;
-  saveDailyLimitsStore();closeLimitModal();renderDailyTracker();toast('Daily limit saved ✓');
-}
 
 // Builds a segmented "pace track" of day-cells that fill up cumulatively — once one
 // day's slice is full, the fill spills into the next day's slice. Comparing the fill's
 // leading edge against the "today" ring shows whether spending is ahead of or behind
 // the actual calendar date.
-function buildPaceTrack(days, limit, todayDay, cellClass){
-  let cumFillDays=0;
-  const cells=days.map(x=>{
-    if(!x.isFuture)cumFillDays+=(x.spent/limit);
-    return x;
-  });
-  const behindPace = todayDay>0 && cumFillDays>todayDay;
-  const html=cells.map(x=>{
-    const idx=x.d;
-    let fillPct=0;
-    if(!x.isFuture){
-      if(idx<=Math.floor(cumFillDays))fillPct=100;
-      else if(idx===Math.floor(cumFillDays)+1)fillPct=Math.max(0,Math.min(100,Math.round((cumFillDays-Math.floor(cumFillDays))*100)));
-    }
-    const isToday=idx===todayDay;
-    const color=behindPace?'var(--red)':'var(--green)';
-    const tip=x.isFuture?`Day ${idx} · upcoming`:`Day ${idx}: ${fmt(x.spent)} spent`;
-    return `<div class="${cellClass||'pace-cell'} ${isToday?'today':''}" title="${tip}"><div class="pace-cell-fill" style="width:${fillPct}%;background:${color}"></div></div>`;
-  }).join('');
-  return {html,cumFillDays,behindPace};
-}
 
-function renderDailyTracker(){
-  document.getElementById('limit-month-label').innerText='· '+viewDate.toLocaleString('default',{month:'short',year:'numeric'});
-  const limit=dailyLimits[ymKey(viewDate)];
-  const empty=document.getElementById('limit-empty');
-  const content=document.getElementById('limit-content');
-  if(!limit){empty.classList.remove('hidden');content.style.display='none';return;}
-  empty.classList.add('hidden');content.style.display='block';
 
-  const y=viewDate.getFullYear(),m=viewDate.getMonth();
-  const daysInMonth=new Date(y,m+1,0).getDate();
-  const today=new Date();
-  const isCurrentMonth=today.getFullYear()===y&&today.getMonth()===m;
-  const isFutureMonth=new Date(y,m,1)>new Date(today.getFullYear(),today.getMonth(),1);
-  const lastDay=isFutureMonth?0:(isCurrentMonth?today.getDate():daysInMonth);
-  const todayDay=isCurrentMonth?today.getDate():0;
-
-  let running=0,days=[];
-  for(let d=1;d<=daysInMonth;d++){
-    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const spent=db.filter(e=>e.date===ds&&e.type==='expense'&&!e.isTransfer&&!excludedDailyCats.includes(e.cat)).reduce((s,e)=>s+e.amt,0);
-    const isFuture=d>lastDay;
-    if(!isFuture)running+=(limit-spent);
-    days.push({d,spent,isFuture});
-  }
-
-  document.getElementById('limit-excluded-note').innerText=excludedDailyCats.length?`Not counted: ${excludedDailyCats.join(', ')}`:'';
-
-  document.getElementById('limit-daily-val').innerText=fmt(limit);
-  const balEl=document.getElementById('limit-balance-val');
-  const balLabel=document.getElementById('limit-balance-label');
-  balEl.innerText=(running>=0?'+':'−')+fmt(Math.abs(running));
-  balEl.style.color=running>=0?'var(--green)':'var(--red)';
-  balLabel.innerText=running>=0?'Banked Extra':'Over Budget';
-  document.getElementById('limit-today-val').innerText=todayDay?`Day ${todayDay}/${daysInMonth}`:(isFutureMonth?'Not started':`Day ${daysInMonth}/${daysInMonth}`);
-  document.getElementById('limit-days-left').innerText=isFutureMonth?`${daysInMonth} days left`:`${Math.max(0,daysInMonth-lastDay)} days left`;
-
-  const {html,cumFillDays,behindPace}=buildPaceTrack(days,limit,todayDay);
-  document.getElementById('limit-bars').innerHTML=isFutureMonth
-    ? days.map(x=>`<div class="pace-cell" title="Day ${x.d} · upcoming"></div>`).join('')
-    : html;
-  const flagEl=document.getElementById('limit-today-flag');
-  if(todayDay>0){
-    flagEl.style.display='flex';
-    flagEl.style.left=(((todayDay-0.5)/daysInMonth)*100)+'%';
-  } else {
-    flagEl.style.display='none';
-  }
-
-  const msgEl=document.getElementById('limit-message');
-  const paceDiff=todayDay-cumFillDays;
-  if(isFutureMonth){
-    msgEl.className='pace-msg neutral';
-    msgEl.innerText=`This month hasn't started yet. Your limit is set to ${fmt(limit)}/day.`;
-  } else {
-    const remainingDays=daysInMonth-lastDay;
-    let paceLine='';
-    if(lastDay>0){
-      paceLine = paceDiff>=0.05
-        ? `You've used ${cumFillDays.toFixed(1)} of ${todayDay||daysInMonth} days' worth of budget — ${paceDiff.toFixed(1)} day${paceDiff>=1.05?'s':''} banked ahead of today. `
-        : paceDiff<=-0.05
-          ? `You've used ${cumFillDays.toFixed(1)} of ${todayDay||daysInMonth} days' worth of budget — ${Math.abs(paceDiff).toFixed(1)} day${Math.abs(paceDiff)>=1.05?'s':''} behind pace. `
-          : `You're spending right on pace with today's date. `;
-    }
-    if(remainingDays>0){
-      const safePerDay=(limit*remainingDays+running)/remainingDays;
-      msgEl.className='pace-msg '+(safePerDay>=0?'good':'bad');
-      msgEl.innerHTML=paceLine+(safePerDay>=0
-        ? `You can spend up to <strong style="color:inherit">${fmt(safePerDay)}/day</strong> for the remaining ${remainingDays} day${remainingDays>1?'s':''} and stay on target.`
-        : `Even spending ₵0 for the remaining ${remainingDays} day${remainingDays>1?'s':''} won't fully recover it — try to cut back where you can.`);
-    } else {
-      msgEl.className='pace-msg '+(running>=0?'good':'bad');
-      msgEl.innerText=(running>=0?`You finished the month ${fmt(running)} under budget.`:`You went ${fmt(Math.abs(running))} over budget this month.`);
-    }
-  }
-}
-
-function openBudgetModal(){
-  const sel=document.getElementById('b-cat');
-  sel.innerHTML='<option value="">— Select Category —</option>'+CATS.expense.map(c=>`<option>${esc(c)}</option>`).join('');
-  document.getElementById('budget-modal').classList.remove('hidden');
-  document.getElementById('b-limit').value='';
-}
-function closeBudgetModal(){document.getElementById('budget-modal').classList.add('hidden');}
 
 function openCatsModal(){renderCatsMgr();document.getElementById('cats-modal').classList.remove('hidden');}
 function closeCatsModal(){document.getElementById('cats-modal').classList.add('hidden');}
@@ -1290,99 +1138,13 @@ function resetCats(){
   saveCatsStore();renderCatsMgr();refreshCatsEverywhere();toast('Reset ✓');
 }
 
-function openDailyExcludeModal(){renderDailyExcludeList();document.getElementById('daily-exclude-modal').classList.remove('hidden');}
-function closeDailyExcludeModal(){document.getElementById('daily-exclude-modal').classList.add('hidden');renderDailyTracker();}
 
-function renderDailyExcludeList(){
-  document.getElementById('daily-exclude-list').innerHTML=CATS.expense.map(c=>{
-    const checked=excludedDailyCats.includes(c);
-    return `<label style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer">
-      <input type="checkbox" style="width:auto;accent-color:var(--accent)" ${checked?'checked':''} onchange="toggleDailyExclude('${esc(c)}',this.checked)">
-      <span style="font-size:13px;font-weight:600;flex:1">${esc(c)}</span>
-    </label>`;
-  }).join('');
-}
 
-function toggleDailyExclude(cat,checked){
-  if(checked){if(!excludedDailyCats.includes(cat))excludedDailyCats.push(cat);}
-  else{excludedDailyCats=excludedDailyCats.filter(c=>c!==cat);}
-  saveExcludedCats();renderDailyTracker();
-}
 
-function saveBudget(){
-  const cat=document.getElementById('b-cat').value;
-  const limit=parseFloat(document.getElementById('b-limit').value);
-  if(!cat||!limit||limit<=0){toast('Select category and enter limit');return;}
-  const ex=budgetsDb.find(b=>b.cat===cat);
-  if(ex)ex.limit=limit;else budgetsDb.push({cat,limit});
-  saveBudgets();closeBudgetModal();renderBudgets();toast('Budget set ✓');
-}
 
-function deleteBudget(cat){if(!confirm(`Remove the budget limit for "${cat}"?`))return;budgetsDb=budgetsDb.filter(b=>b.cat!==cat);saveBudgets();renderBudgets();toast('Removed');}
 
-function renderBudgets(){
-  document.getElementById('budget-month-label').innerText='· '+viewDate.toLocaleString('default',{month:'short',year:'numeric'});
-  const c=document.getElementById('budget-list');
-  const e=document.getElementById('budget-empty');
-  if(!budgetsDb.length){c.innerHTML='';e.classList.remove('hidden');return;}
-  e.classList.add('hidden');
 
-  const y=viewDate.getFullYear(),m=viewDate.getMonth();
-  const daysInMonth=new Date(y,m+1,0).getDate();
-  const today=new Date();
-  const isCurrentMonth=today.getFullYear()===y&&today.getMonth()===m;
-  const isFutureMonth=new Date(y,m,1)>new Date(today.getFullYear(),today.getMonth(),1);
-  const lastDay=isFutureMonth?0:(isCurrentMonth?today.getDate():daysInMonth);
-  const todayDay=isCurrentMonth?today.getDate():0;
 
-  c.innerHTML=budgetsDb.map(b=>{
-    const spent=db.filter(e=>mf(e)&&e.type==='expense'&&!e.isTransfer&&e.cat===b.cat).reduce((s,e)=>s+e.amt,0);
-    const pct=Math.min(100,(spent/b.limit)*100);
-    const over=spent>b.limit;
-    const color=over?'var(--red)':pct>=80?'var(--amber)':'var(--accent)';
-
-    const dailyEquiv=b.limit/daysInMonth;
-    let days=[];
-    for(let d=1;d<=daysInMonth;d++){
-      const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      const daySpent=db.filter(e=>e.date===ds&&e.type==='expense'&&!e.isTransfer&&e.cat===b.cat).reduce((s,e)=>s+e.amt,0);
-      days.push({d,spent:daySpent,isFuture:d>lastDay});
-    }
-    const {html,cumFillDays,behindPace}=buildPaceTrack(days,dailyEquiv,todayDay,'pace-cell');
-    const flagLeft=todayDay>0?(((todayDay-0.5)/daysInMonth)*100):null;
-    const paceHtml=isFutureMonth
-      ? `<div class="mini-pace-wrap"><div class="mini-pace">${days.map(x=>`<div class="pace-cell" title="Day ${x.d} · upcoming"></div>`).join('')}</div></div>`
-      : `<div class="mini-pace-wrap">${flagLeft!==null?`<div class="mini-today-flag" style="left:${flagLeft}%" title="Today"></div>`:''}<div class="mini-pace">${html}</div></div>`;
-    const paceNote=isFutureMonth?'':(lastDay>0?(behindPace
-      ? `<div style="font-size:10px;color:var(--red);margin-top:5px;font-weight:600">⚠ pacing ahead of today by ${(cumFillDays-todayDay).toFixed(1)}d — running hot</div>`
-      : `<div style="font-size:10px;color:var(--green);margin-top:5px;font-weight:600">✓ on pace · ${(todayDay-cumFillDays).toFixed(1)}d banked</div>`):'');
-
-    return `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:5px"><span>${esc(b.cat)}</span><div style="display:flex;align-items:center;gap:8px"><span style="color:${over?'var(--red)':'var(--text)'}">${fmt(spent)} / ${fmt(b.limit)}</span>${over?'<span class="tag tag-overdue">over</span>':''}<button onclick="deleteBudget('${esc(b.cat)}')" class="btn-danger">✕</button></div></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${color}"></div></div>${paceHtml}${paceNote}</div>`;
-  }).join('');
-}
-
-function renderRecurring(){
-  const m=viewDate.getMonth(),y=viewDate.getFullYear();
-  const recurring=db.filter(e=>e.isRecurring&&!e.isTransfer);
-  const seen=new Set();const unique=[];
-  recurring.forEach(e=>{const k=e.desc+'|'+e.wallet;if(!seen.has(k)){seen.add(k);unique.push(e);}});
-  const thisMonthKeys=new Set(db.filter(e=>{const[ey,em]=e.date.split('-');return parseInt(em)-1===m&&parseInt(ey)===y&&e.isRecurring;}).map(e=>e.desc+'|'+e.wallet));
-  const c=document.getElementById('recurring-list');
-  const e=document.getElementById('recurring-empty');
-  if(!unique.length){c.innerHTML='';e.classList.remove('hidden');return;}
-  e.classList.add('hidden');
-  c.innerHTML=unique.map(e=>{
-    const key=e.desc+'|'+e.wallet;
-    const logged=thisMonthKeys.has(key);
-    return `<div class="recurring-item" style="background:${logged?'var(--surface2)':'rgba(244,63,94,0.05)'};border:1px solid ${logged?'var(--border)':'rgba(244,63,94,0.15)'}"><div><div style="font-size:12px;font-weight:600">${esc(e.desc)} ${logged?'<span class="tag tag-recurring">✓ logged</span>':'<span class="tag tag-overdue">due</span>'}</div><div style="font-size:10px;color:var(--muted);margin-top:2px">${e.wallet} · ${e.type} · ${fmt(e.amt)}</div></div>${!logged?`<button class="btn-ghost" style="font-size:10px;padding:6px 11px;flex-shrink:0" onclick="quickLogRecurring(${e.id})">Log Now</button>`:''}</div>`;
-  }).join('');
-}
-
-function quickLogRecurring(id){
-  const orig=db.find(e=>e.id===id);if(!orig)return;
-  db.push({id:Date.now(),desc:orig.desc,amt:orig.amt,date:new Date().toISOString().split('T')[0],type:orig.type,wallet:orig.wallet,cat:orig.cat,isRecurring:true});
-  save();toast(`Logged: ${orig.desc}`);
-}
 
 function computeLoans(){
   const map={},wallet={};
@@ -1396,15 +1158,6 @@ function computeLoans(){
   return {map,wallet};
 }
 
-function renderOverviewLoans(){
-  const card=document.getElementById('ov-loans-card');if(!card)return;
-  const out=Object.entries(computeLoans().map).filter(([,v])=>v>0.01).sort((a,b)=>b[1]-a[1]);
-  if(!out.length){card.classList.add('hidden');return;}
-  card.classList.remove('hidden');
-  const total=out.reduce((s,[,v])=>s+v,0);
-  document.getElementById('ov-loans-total').innerText=fmt(total);
-  document.getElementById('ov-loans-list').innerHTML=out.map(([n,v])=>`<div class="ov-loan-row"><span>${esc(n)}</span><strong>${fmt(v)}</strong></div>`).join('');
-}
 
 function renderWallets(){
   const WALLET_COLORS=getWalletColors();
@@ -1610,9 +1363,6 @@ function moveWalletRecords(from,to){
       if(e.desc===`Transfer from ${from}`)e.desc=`Transfer from ${to}`;
     }
   });
-  quickDb.forEach(q=>{if(q.wallet===from){q.wallet=to;q.key=`${q.desc}|${q.cat}|${to}`;}});
-  quickDb=quickDb.filter((q,n)=>quickDb.findIndex(x=>x.key===q.key)===n);
-  saveQuick();renderQuick();
   if(activeWallet===from)activeWallet=to;
 }
 
@@ -1647,7 +1397,6 @@ function removeWallet(i){
 function deleteWallet(i,moveTo){
   const name=walletsDb[i].name;
   if(moveTo)moveWalletRecords(name,moveTo);
-  else{quickDb=quickDb.filter(q=>q.wallet!==name);saveQuick();renderQuick();}
   if(activeWallet===name)activeWallet='all';
   walletsDb.splice(i,1);saveWallets();walletAction=null;renderWalletMgr();rebuildWalletDropdowns();
   setWallet(activeWallet);save();

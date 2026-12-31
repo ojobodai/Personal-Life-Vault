@@ -55,29 +55,29 @@ nav {
 .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer; transition: all 0.2s; border: none; background: none; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; }
 .nav-item.active { color: var(--accent); transform: translateY(-1px); }
 .nav-item svg { width: 20px; height: 20px; stroke-width: 1.8; }
-.nav-label { font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.nav-label { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
 .nav-indicator { width: 16px; height: 3px; border-radius: 99px; background: var(--accent); opacity: 0; transition: opacity 0.2s; margin-top: -2px; }
 .nav-item.active .nav-indicator { opacity: 1; }
 
 .logo-area { padding: 22px 20px 10px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, var(--bg) 75%, transparent); }
 .logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.8px; background: linear-gradient(135deg, #D1D1D6 0%, #A855F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.logo-sub { font-size: 9px; color: var(--muted); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 1px; }
+.logo-sub { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 1px; }
 .header-actions { display: flex; gap: 7px; }
 .icon-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); transition: all 0.2s; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.4); }
 .icon-btn:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(209,209,214,0.4); }
 
 .screen-header { padding: 22px 20px 10px; position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, var(--bg) 80%, transparent); }
 .screen-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
-.screen-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 3px; }
+.screen-sub { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 3px; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 0 16px 12px; box-shadow: 0 8px 24px -12px rgba(0,0,0,0.45); transition: border-color 0.2s; position: relative; overflow: hidden; }
 .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(209,209,214,0.55), rgba(168,85,247,0.45), transparent); }
-.card-title { font-size: 10px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+.card-title { font-size: 12px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
 
 .metric-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 16px 14px; }
 .metric-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; cursor: pointer; box-shadow: 0 6px 18px -10px rgba(0,0,0,0.4); transition: transform 0.15s, border-color 0.15s; }
 .metric-box:active { transform: scale(0.97); }
-.metric-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+.metric-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
 .metric-val { font-size: 15px; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; transition: filter 0.25s; }
 .metric-val.blurred { filter: blur(6px); }
 
@@ -93,18 +93,18 @@ select option { background: #343434; }
 .btn-primary { background: linear-gradient(135deg, #D1D1D6 0%, #D1D1D6 100%); border: none; border-radius: var(--radius-sm); padding: 12px 20px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 13px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; width: 100%; box-shadow: 0 6px 16px -6px rgba(209,209,214,0.55); }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-primary:active { transform: scale(0.98); }
-.btn-ghost { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 14px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.btn-ghost { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 14px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }
 .btn-ghost:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
 .btn-danger { background: none; border: none; color: rgba(244,63,94,0.3); cursor: pointer; font-size: 14px; padding: 4px 6px; transition: color 0.2s; line-height: 1; }
 .btn-danger:hover { color: var(--red); }
 
 .quick-row { display: flex; gap: 7px; overflow-x: auto; padding: 0 16px 4px; scrollbar-width: none; margin-bottom: 6px; }
 .quick-row::-webkit-scrollbar { display: none; }
-.quick-chip { flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 7px 13px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 11px; color: var(--muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.quick-chip { flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 7px 13px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
 .quick-chip:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
 
 .tab-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 16px; }
-.tab-pill { padding: 6px 13px; border-radius: 99px; font-size: 10px; font-weight: 700; border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.tab-pill { padding: 6px 13px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer; transition: all 0.2s; }
 .tab-pill.active { background: linear-gradient(135deg, rgba(209,209,214,0.28), rgba(255,255,255,0.05)); border-color: var(--accent); color: var(--text); box-shadow: 0 4px 12px -6px rgba(209,209,214,0.45); }
 .tab-pill:hover:not(.active) { border-color: var(--border2); color: var(--text); }
 
@@ -114,7 +114,7 @@ select option { background: #343434; }
 .month-name { font-size: 13px; font-weight: 700; flex: 1; text-align: center; }
 
 .search-wrap { margin: 4px 16px 10px; position: relative; }
-.search-wrap input { padding-left: 36px; }
+.search-wrap input { padding-left: 14px; }
 .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 
 .ledger-scroll { max-height: 392px; overflow-y: auto; scrollbar-width: thin; }
@@ -123,9 +123,9 @@ select option { background: #343434; }
 .ledger-item:last-child { border-bottom: none; }
 @keyframes fadeIn { from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)} }
 .ledger-desc { font-size: 13px; font-weight: 600; }
-.ledger-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.ledger-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .ledger-amt { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 13px; font-weight: 500; text-align: right; }
-.tag { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 20px; display: inline-block; margin-left: 4px; vertical-align: middle; }
+.tag { font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 20px; display: inline-block; margin-left: 4px; vertical-align: middle; }
 .tag-transfer { background: rgba(14,165,233,0.15); color: var(--sky); }
 .tag-recurring { background: rgba(209,209,214,0.15); color: #A1A1A6; }
 .tag-overdue { background: rgba(244,63,94,0.15); color: var(--red); animation: pulse 1.8s infinite; }
@@ -142,7 +142,7 @@ select option { background: #343434; }
 .pace-wrap { margin-top: 2px; }
 .pace-stats { display: flex; gap: 8px; margin-bottom: 12px; }
 .pace-stat { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; text-align: center; }
-.pace-stat-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.pace-stat-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
 .pace-stat-val { font-size: 15px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .pace-track { display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
 .pace-cell { flex: 1; min-width: 3px; height: 34px; border-radius: 4px; background: var(--surface3); position: relative; overflow: hidden; }
@@ -151,13 +151,13 @@ select option { background: #343434; }
 .pace-cell.today::after { content: ''; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--text); }
 .pace-track-wrap { position: relative; padding-top: 18px; }
 .pace-today-flag { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; transition: left 0.4s ease; }
-.pace-today-flag .flag-label { font-size: 9px; font-weight: 800; letter-spacing: 0.4px; color: var(--bg); background: var(--text); padding: 2px 6px; border-radius: 5px; white-space: nowrap; }
+.pace-today-flag .flag-label { font-size: 12px; font-weight: 800; letter-spacing: 0.4px; color: var(--bg); background: var(--text); padding: 2px 6px; border-radius: 5px; white-space: nowrap; }
 .pace-today-flag .flag-arrow { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--text); margin-top: 1px; }
 .mini-pace-wrap { position: relative; padding-top: 9px; }
 .mini-today-flag { position: absolute; top: 0; transform: translateX(-50%); width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; border-top: 4px solid var(--text); transition: left 0.4s ease; }
-.pace-legend { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 9px; color: var(--muted); font-weight: 600; }
+.pace-legend { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
 .pace-legend .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-.pace-msg { font-size: 11px; font-weight: 600; margin-top: 10px; padding: 10px 12px; border-radius: 12px; line-height: 1.5; }
+.pace-msg { font-size: 12px; font-weight: 600; margin-top: 10px; padding: 10px 12px; border-radius: 12px; line-height: 1.5; }
 .pace-msg.good { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.18); }
 .pace-msg.bad { background: rgba(244,63,94,0.1); color: var(--red); border: 1px solid rgba(244,63,94,0.18); }
 .pace-msg.neutral { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
@@ -186,10 +186,10 @@ select option { background: #343434; }
 
 .nw-hero { text-align: center; padding: 28px 20px; background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 120%); border: 1px solid var(--border); border-radius: var(--radius); margin: 16px 16px 12px; cursor: pointer; box-shadow: 0 10px 30px -16px rgba(0,0,0,0.55); position: relative; overflow: hidden; }
 .nw-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(209,209,214,0.55), rgba(168,85,247,0.45), transparent); }
-.nw-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+.nw-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
 .nw-val { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -1px; transition: filter 0.25s; }
 .nw-val.blurred { filter: blur(8px); }
-.nw-sub { font-size: 10px; color: var(--muted); margin-top: 6px; }
+.nw-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
 .trend-bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 2px; }
 
@@ -221,11 +221,11 @@ input[type=date] { min-width: 0; }
 .header-actions { gap: 5px; }
 #toast { bottom: calc(104px + env(safe-area-inset-bottom)); }
 .month-btn { min-width: 40px; min-height: 40px; }
-.tab-pill { padding: 9px 15px; font-size: 11px; }
+.tab-pill { padding: 9px 15px; font-size: 12px; }
 .btn-ghost { min-height: 38px; }
 .btn-primary { min-height: 48px; font-size: 14px; }
 .nav-item { min-height: 50px; }
-.nav-label { font-size: 10px; }
+.nav-label { font-size: 12px; }
 .ledger-item { padding-top: 15px; padding-bottom: 15px; }
 .modal-bg { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
 .modal-sheet { max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
@@ -244,7 +244,7 @@ input[type=date] { min-width: 0; }
 .reminder.late { background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.3); }
 .reminder-ico { font-size: 20px; }
 .reminder-title { font-size: 13px; font-weight: 700; }
-.reminder-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.reminder-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 
 
 /* ===== iOS design layer ===== */
@@ -293,7 +293,7 @@ select:focus, input:focus, textarea:focus { box-shadow: 0 0 0 2px var(--accent);
 .wallet-row:hover { background: transparent; }
 .goal-card { border: none; }
 .pace-stat { border: none; border-radius: 12px; background: var(--surface2); }
-.pace-stat-label { font-size: 10px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.pace-stat-label { font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 500; }
 .pace-track { border: none; background: var(--surface2); }
 .reminder { border-radius: 16px; }
 .reminder-ico { display: flex; color: var(--amber); }
@@ -301,7 +301,7 @@ select:focus, input:focus, textarea:focus { box-shadow: 0 0 0 2px var(--accent);
 nav { border-top: 0.5px solid var(--border); box-shadow: none; -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); padding-top: 6px; }
 .nav-item { gap: 3px; transform: none !important; }
 .nav-item svg { stroke-width: 1.7; }
-.nav-label { text-transform: none; letter-spacing: 0; font-size: 10px; font-weight: 500; }
+.nav-label { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; }
 .nav-indicator { display: none; }
 .modal-bg { background: rgba(0,0,0,0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .modal-sheet { background: var(--surface); border: none; border-radius: 22px 22px 18px 18px; box-shadow: none; }
@@ -404,6 +404,12 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 .loan-btns .btn-ghost { flex: 1; white-space: nowrap; font-size: 13px; padding: 9px 10px; }
 .ov-loan-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 0.5px solid var(--border); font-size: 15px; }
 .ov-loan-row strong { font-weight: 600; color: var(--amber); }
+#f-amt { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.fold .card-title { cursor: pointer; }
+.fold.closed .card-title { margin-bottom: 0; }
+.fold.closed > :not(.card-title) { display: none !important; }
+.chev { font-style: normal; color: var(--muted); display: inline-block; transition: transform .15s; }
+.fold:not(.closed) .chev { transform: rotate(90deg); }
 </style>
 </head>
 <body>
@@ -446,12 +452,12 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 <div id="pin-screen" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:0">
   <div style="text-align:center;margin-bottom:32px">
     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text)"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
-    <div style="font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px">Enter PIN to unlock</div>
+    <div style="font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px">Enter PIN to unlock</div>
   </div>
   <div id="pin-dots" style="display:flex;gap:14px;margin-bottom:32px">
     <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
   </div>
-  <div id="pin-err" style="font-size:11px;color:var(--red);margin-bottom:12px;min-height:16px;font-weight:600"></div>
+  <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:12px;min-height:16px;font-weight:600"></div>
   <div style="display:grid;grid-template-columns:repeat(3,72px);gap:10px">
     <button class="pin-key" onclick="pinKey('1')">1</button><button class="pin-key" onclick="pinKey('2')">2</button><button class="pin-key" onclick="pinKey('3')">3</button>
     <button class="pin-key" onclick="pinKey('4')">4</button><button class="pin-key" onclick="pinKey('5')">5</button><button class="pin-key" onclick="pinKey('6')">6</button>
@@ -464,7 +470,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 <div id="pin-setup-modal" class="modal-bg hidden">
   <div class="modal-sheet">
     <div class="modal-title" id="pin-setup-title">Set PIN</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:14px" id="pin-setup-sub">Enter a 4-digit PIN to lock the app.</p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px" id="pin-setup-sub">Enter a 4-digit PIN to lock the app.</p>
     <div id="pin-setup-dots" style="display:flex;gap:14px;justify-content:center;margin-bottom:16px">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
     </div>
@@ -474,7 +480,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <button class="pin-key" onclick="pinSetupKey('7')">7</button><button class="pin-key" onclick="pinSetupKey('8')">8</button><button class="pin-key" onclick="pinSetupKey('9')">9</button>
       <div></div><button class="pin-key" onclick="pinSetupKey('0')">0</button><button class="pin-key pin-del" onclick="pinSetupDel()">⌫</button>
     </div>
-    <div id="pin-setup-err" style="font-size:10px;color:var(--red);min-height:14px;text-align:center;margin-bottom:8px"></div>
+    <div id="pin-setup-err" style="font-size:12px;color:var(--red);min-height:14px;text-align:center;margin-bottom:8px"></div>
     <div class="modal-actions">
       <button class="btn-ghost" onclick="closePinSetup()">Cancel</button>
     </div>
@@ -559,7 +565,8 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <div class="field-row">
         <input type="number" id="f-amt" oninput="updateLeft()" style="font-size:28px;font-weight:700;text-align:center;padding:14px" step="0.01" inputmode="decimal" placeholder="Amount ₵">
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:0 2px 8px;cursor:pointer"><input type="checkbox" id="f-left" onchange="updateLeft()" style="width:18px;height:18px;margin:0">Use balance left</label>
+      <input type="checkbox" id="f-left" class="hidden">
+      <div id="f-mode" style="font-size:12px;color:var(--muted);text-align:center;margin:-2px 0 10px">Hold the amount box to enter what’s left</div>
       <div id="f-left-hint" class="hidden" style="font-size:13px;color:var(--muted);margin:0 2px 10px" aria-live="polite"></div>
       <div class="field-row c2">
         <select id="f-type" onchange="onTypeChange()">
@@ -589,13 +596,12 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 
     <div style="display:flex;align-items:center;margin:8px 0">
       <select id="ledger-wallet" aria-label="Filter by wallet" onchange="setWallet(this.value)" style="width:auto;flex-shrink:0;padding:0 8px;height:42px;font-size:13px;max-width:32%;margin-left:12px"><option value="all">All Wallets</option></select>
-      <div class="search-wrap" style="flex:1;min-width:0;margin:0 8px;padding:0">
-      
-      <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="ledger-search" placeholder="Search…" oninput="renderLedger()">
+      <div style="flex:1"></div>
+      <select id="ledger-type" aria-label="Filter by type" onchange="setTab(this.value)" style="width:auto;flex-shrink:0;padding:0 8px;height:42px;font-size:13px;max-width:32%;margin-right:8px"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfers</option><option value="lend">Loans</option></select>
+      <div class="icon-btn" role="button" tabindex="0" aria-label="Search" onclick="toggleSearch()" style="margin-right:12px;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
     </div>
-      <select id="ledger-type" aria-label="Filter by type" onchange="setTab(this.value)" style="width:auto;flex-shrink:0;padding:0 8px;height:42px;font-size:13px;max-width:32%;margin-right:12px"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfers</option><option value="lend">Loans</option></select>
-    </div>
+
+    <div id="search-row" class="search-wrap hidden"><input type="text" id="ledger-search" aria-label="Search" placeholder="Search…" oninput="renderLedger()"></div>
 
     <div class="card" style="padding:0 18px">
       <div class="ledger-scroll">
@@ -638,10 +644,10 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
     <div class="card">
       <div class="card-title">
         <span>6-Month Trend</span>
-        <div style="display:flex;gap:12px;font-size:9px;font-weight:700"><span style="color:var(--green)">▬ Income</span><span style="color:var(--red)">▬ Expense</span></div>
+        <div style="display:flex;gap:12px;font-size:12px;font-weight:700"><span style="color:var(--green)">▬ Income</span><span style="color:var(--red)">▬ Expense</span></div>
       </div>
       <div style="display:flex;align-items:flex-end;gap:4px;height:100px;padding-left:34px;position:relative">
-        <div id="trend-y" style="position:absolute;left:0;top:0;bottom:16px;width:30px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:6px;font-size:9px;font-weight:700;color:var(--muted);border-right:1px solid var(--border)"></div>
+        <div id="trend-y" style="position:absolute;left:0;top:0;bottom:16px;width:30px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:6px;font-size:12px;font-weight:700;color:var(--muted);border-right:1px solid var(--border)"></div>
         <div id="trend-bars" style="flex:1;display:flex;align-items:flex-end;gap:4px;height:100%"></div>
       </div>
       <div class="empty hidden" id="trend-empty">No data yet</div>
@@ -650,7 +656,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
     <div class="card">
       <div class="card-title">
         <span>Spending by Category</span>
-        <select id="ov-wallet-filter" onchange="renderCatChart()" style="width:auto;padding:5px 10px;font-size:10px;border-radius:8px">
+        <select id="ov-wallet-filter" onchange="renderCatChart()" style="width:auto;padding:5px 10px;font-size:12px;border-radius:8px">
           <option value="">All Wallets</option>
         </select>
       </div>
@@ -678,19 +684,19 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <div id="wallet-list"></div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Monthly Spend by Wallet</span>
-        <span style="font-size:9px;color:var(--muted)" id="spend-month-label"></span>
+    <div class="card fold closed" data-fold="spend">
+      <div class="card-title" role="button" tabindex="0" aria-expanded="false" onclick="toggleFold(this)">
+        <span>Monthly Spend by Wallet <i class="chev">▸</i></span>
+        <span style="font-size:12px;color:var(--muted)" id="spend-month-label"></span>
       </div>
       <div class="hbar-total"><span>Total spent</span><strong id="spend-donut-total">₵0</strong></div>
       <div id="spend-legend" class="hbars"></div>
       <div class="empty hidden" id="spend-empty">No spending this month</div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Outstanding Loans</span>
+    <div class="card fold closed" data-fold="loans">
+      <div class="card-title" role="button" tabindex="0" aria-expanded="false" onclick="toggleFold(this)">
+        <span>Outstanding Loans <i class="chev">▸</i></span>
         <span id="loans-total" style="font-size:14px;font-weight:800;color:var(--amber)">₵0</span>
       </div>
       <div id="loans-list" style="max-height:260px;overflow-y:auto;scrollbar-width:thin"></div>
@@ -719,7 +725,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 <div id="cats-modal" class="modal-bg hidden">
   <div class="modal-sheet">
     <div class="modal-title">Manage Expense Categories</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Remove categories you don't use — they'll no longer show up when logging expenses or setting budget limits. Past records keep their original category.</p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Remove categories you don't use — they'll no longer show up when logging expenses or setting budget limits. Past records keep their original category.</p>
     <div class="field-row" style="display:flex;gap:8px">
       <input type="text" id="new-cat-input" placeholder="New category name" style="flex:1">
       <button class="btn-ghost" style="flex-shrink:0" onclick="addCat()">+ Add</button>
@@ -735,7 +741,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 <div id="loan-modal" class="modal-bg hidden">
   <div class="modal-sheet">
     <div class="modal-title">Log Loan Payment</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px" id="loan-modal-sub"></p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px" id="loan-modal-sub"></p>
     <input type="hidden" id="loan-pay-name">
     <input type="hidden" id="loan-pay-outstanding">
     <div class="field-row"><input type="number" id="loan-pay-amt" step="0.01" placeholder="Amount paid ₵"></div>
@@ -749,11 +755,11 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 <div id="import-modal" class="modal-bg hidden">
   <div class="modal-sheet">
     <div class="modal-title">Import Data</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:12px">Paste exported JSON. This will replace all current data.</p>
-    <textarea id="import-json" rows="5" style="resize:none;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:11px" placeholder="Paste JSON here…"></textarea>
-    <div id="import-err" class="hidden" style="font-size:10px;color:var(--red);margin-top:6px"></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Choose your backup file. This will replace all current data.</p>
+    <input type="file" id="import-file" accept=".json,application/json" onchange="importFile(this)">
+    <textarea id="import-json" class="hidden"></textarea>
+    <div id="import-err" class="hidden" style="font-size:12px;color:var(--red);margin-top:6px"></div>
     <div class="modal-actions">
-      <button class="btn-primary" onclick="doImport()">Import</button>
       <button class="btn-ghost" onclick="closeImport()">Cancel</button>
     </div>
   </div>
@@ -919,7 +925,10 @@ function leftInfo(){
 function updateLeft(){
   const on=document.getElementById('f-left').checked;
   const hint=document.getElementById('f-left-hint');
-  document.getElementById('f-amt').placeholder=on?'What is left ₵':'Amount ₵';
+  document.getElementById('f-amt').placeholder=on?'What’s left ₵':'Amount ₵';
+  document.getElementById('f-mode').innerText=on?'What’s left mode. Hold again to go back':'Hold the amount box to enter what’s left';
+  const ty=document.getElementById('f-type').value, d=document.getElementById('f-desc');
+  d.style.display=ty!=='transfer'&&(ty==='loan'||d.value||document.getElementById('f-amt').value)?'block':'none';
   hint.classList.toggle('hidden',!on);
   if(!on)return;
   const {type,bal,left,diff,word,incoming}=leftInfo();
@@ -1128,7 +1137,7 @@ function renderTrend(){
   const hasData=months.some(m=>m.inc>0||m.exp>0);
   document.getElementById('trend-empty').classList.toggle('hidden',hasData);
   document.getElementById('trend-y').innerHTML=`<span>${fmt(maxVal)}</span><span>${fmt(maxVal/2)}</span><span>₵0</span>`;
-  document.getElementById('trend-bars').innerHTML=months.map(m=>`<div class="trend-bar-group"><div style="display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;height:84px"><div style="width:40%;background:var(--green);border-radius:3px 3px 0 0;height:${Math.max(2,(m.inc/maxVal)*100)}%;opacity:0.85" title="Income ${fmt(m.inc)}"></div><div style="width:40%;background:var(--red);border-radius:3px 3px 0 0;height:${Math.max(2,(m.exp/maxVal)*100)}%;opacity:0.85" title="Expense ${fmt(m.exp)}"></div></div><span style="font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase">${m.label}</span></div>`).join('');
+  document.getElementById('trend-bars').innerHTML=months.map(m=>`<div class="trend-bar-group"><div style="display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;height:84px"><div style="width:40%;background:var(--green);border-radius:3px 3px 0 0;height:${Math.max(2,(m.inc/maxVal)*100)}%;opacity:0.85" title="Income ${fmt(m.inc)}"></div><div style="width:40%;background:var(--red);border-radius:3px 3px 0 0;height:${Math.max(2,(m.exp/maxVal)*100)}%;opacity:0.85" title="Expense ${fmt(m.exp)}"></div></div><span style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase">${m.label}</span></div>`).join('');
 }
 
 
@@ -1669,6 +1678,24 @@ if(!localStorage.getItem('hub_finapp_cats_v2')){migrateCats();localStorage.setIt
 rebuildWalletDropdowns();
 buildCatDrop('expense');onTypeChange();renderAll();
 initPin();
+
+// Hold the amount box to switch between "amount" and "what's left"
+(function(){const el=document.getElementById('f-amt');let t,x,y;const stop=()=>clearTimeout(t);
+  el.addEventListener('pointerdown',e=>{stop();x=e.clientX;y=e.clientY;t=setTimeout(()=>{const c=document.getElementById('f-left');c.checked=!c.checked;updateLeft();haptic(20);},550);});
+  el.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)stop();});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,stop));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+})();
+function toggleSearch(){const r=document.getElementById('search-row'),i=document.getElementById('ledger-search');
+  if(r.classList.toggle('hidden')){i.value='';renderLedger();}else i.focus();}
+function setFold(c,open){c.classList.toggle('closed',!open);c.querySelector('.card-title').setAttribute('aria-expanded',open);}
+function toggleFold(h){const c=h.parentElement,open=c.classList.contains('closed');setFold(c,open);try{localStorage.setItem('fin_fold_'+c.dataset.fold,open?'1':'0');}catch(e){}}
+document.querySelectorAll('.fold').forEach(c=>{try{setFold(c,localStorage.getItem('fin_fold_'+c.dataset.fold)==='1');}catch(e){}
+  c.querySelector('.card-title').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFold(e.currentTarget);}});});
+function importFile(input){const f=input.files[0];if(!f)return;
+  if(!confirm('Replace all current data with this backup?')){input.value='';return;}
+  const r=new FileReader();r.onload=()=>{document.getElementById('import-json').value=r.result;doImport();input.value='';};r.readAsText(f);}
+updateLeft();
 </script>
 </body>
 </html>

@@ -532,8 +532,7 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
   <div id="screen-log" class="screen active">
     <div class="logo-area">
       <div>
-        <div class="screen-title" id="log-title">Log</div>
-        <div class="screen-sub" id="log-date"></div>
+        <div class="screen-title" id="log-date" style="font-size:22px"></div>
       </div>
       <div class="header-actions">
         <div class="icon-btn" onclick="openMenu()" title="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div>
@@ -549,6 +548,9 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 
     <div class="card">
       <div class="card-title">New Transaction</div>
+      <div class="field-row">
+        <input type="number" id="f-amt" style="font-size:28px;font-weight:700;text-align:center;padding:14px" step="0.01" inputmode="decimal" placeholder="Amount ₵">
+      </div>
       <div class="field-row c2">
         <select id="f-type" onchange="onTypeChange()">
           <option value="expense">Expense</option>
@@ -566,9 +568,6 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
         </div>
         <input type="text" id="f-desc" placeholder="Description (optional)">
       </div>
-      <div class="field-row">
-        <input type="number" id="f-amt" step="0.01" inputmode="decimal" placeholder="Amount ₵">
-      </div>
       <button class="btn-primary" onclick="saveEntry()">Save Record</button>
     </div>
 
@@ -580,10 +579,6 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <div class="tab-pill" id="tab-lend" onclick="setTab('lend')">Loans</div>
     </div>
 
-    <div class="tab-row" id="wallet-filter-row" style="margin-top:0">
-      <div class="tab-pill active" id="wf-all" onclick="setWallet('all')">All Wallets</div>
-    </div>
-
     <div class="month-nav">
       <button class="month-btn" onclick="changeMonth(-1)">←</button>
       <div class="month-name" id="ledger-month"></div>
@@ -591,7 +586,8 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
       <button class="btn-ghost" onclick="goToday()" style="padding:6px 12px;font-size:11px">Today</button>
     </div>
 
-    <div class="search-wrap">
+    <div class="search-wrap" style="display:flex;gap:8px">
+      <select id="ledger-wallet" aria-label="Filter by wallet" onchange="setWallet(this.value)" style="width:auto;max-width:45%"><option value="all">All Wallets</option></select>
       <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <input type="text" id="ledger-search" placeholder="Search transactions…" oninput="renderLedger()">
     </div>
@@ -701,15 +697,8 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
   </div>
 
     <div class="card">
-      <div class="card-title">Wallet Balances</div>
+      <div class="card-title"><span>Wallet Balances</span><button class="btn-ghost" style="padding:6px 12px;font-size:12px;color:var(--text)" onclick="openWalletModal()">Manage</button></div>
       <div id="wallet-list"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Asset Map</div>
-      <div class="hbar-total"><span>Total assets</span><strong id="asset-donut-total">₵0</strong></div>
-      <div id="asset-legend" class="hbars"></div>
-      <div class="empty hidden" id="asset-empty">No positive balances yet</div>
     </div>
 
     <div class="card">
@@ -1074,8 +1063,7 @@ function setTab(tab){
 
 function setWallet(wallet){
   activeWallet=wallet;
-  document.querySelectorAll('.tab-pill[id^="wf-"]').forEach(p=>p.classList.remove('active'));
-  document.getElementById('wf-'+wallet).classList.add('active');
+  document.getElementById('ledger-wallet').value=wallet;
   renderLedger();
 }
 
@@ -1432,14 +1420,7 @@ function renderWallets(){
   const nwEl=document.getElementById('net-worth');
   countTo('net-worth',netWorth);
   nwEl.style.color=netWorth>=0?'var(--green)':'var(--red)';
-  document.getElementById('wallet-list').innerHTML=balances.map(b=>`<div class="wallet-row"><div class="wallet-dot" style="background:${WALLET_COLORS[b.name]||'#64748B'}"></div><div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${b.name}</div><div style="font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:13px;font-weight:500;color:${b.bal>=0?'var(--text)':'var(--red)'}">${b.bal<0?'−':''}${fmt(b.bal)}</div></div>`).join('');
-  const positives=balances.filter(b=>b.bal>0).sort((a,b)=>b.bal-a.bal);
-  const totalPos=positives.reduce((s,b)=>s+b.bal,0);
-  const aempty=document.getElementById('asset-empty');
-  document.getElementById('asset-donut-total').innerText=totalPos>0?fmt(totalPos):'₵0';
-  if(!positives.length){document.getElementById('asset-legend').innerHTML='';aempty.classList.remove('hidden');}
-  else{aempty.classList.add('hidden');renderBars('asset-legend',positives.map(b=>[b.name,b.bal,WALLET_COLORS[b.name]||'#64748B']),totalPos);}
-  document.getElementById('spend-month-label').innerText=viewDate.toLocaleString('default',{month:'long',year:'numeric'});
+  document.getElementById('wallet-list').innerHTML=balances.map(b=>`<div class="wallet-row"><div class="wallet-dot" style="background:${WALLET_COLORS[b.name]||'#64748B'}"></div><div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${esc(b.name)}</div><div style="font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:13px;font-weight:500;color:${b.bal>=0?'var(--text)':'var(--red)'}">${b.bal<0?'−':''}${fmt(b.bal)}</div></div>`).join('');
   const spendByWallet=wallets.map(w=>({name:w,spent:db.filter(e=>mf(e)&&e.wallet===w&&e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0)})).filter(w=>w.spent>0).sort((a,b)=>b.spent-a.spent);
   const totalSpent=spendByWallet.reduce((s,w)=>s+w.spent,0);
   const sempty=document.getElementById('spend-empty');
@@ -1570,25 +1551,17 @@ function rebuildWalletDropdowns(){
   });
   const toSel=document.getElementById('f-towallet');
   if(toSel){const prev=toSel.value;toSel.innerHTML=names.map(n=>`<option value="${esc(n)}">→ ${esc(n)}</option>`).join('');if(names.includes(prev))toSel.value=prev;}
-  // wallet filter pills
-  const row=document.getElementById('wallet-filter-row');
-  if(row){
-    const existing=row.querySelectorAll('.tab-pill[data-wallet]');
-    existing.forEach(p=>p.remove());
-    names.forEach(n=>{
-      const p=document.createElement('div');
-      p.className='tab-pill'+(activeWallet===n?' active':'');
-      p.id='wf-'+n;p.dataset.wallet=n;
-      p.textContent=n;p.onclick=()=>setWallet(n);
-      row.appendChild(p);
-    });
-  }
+  // ledger wallet filter
+  const lw=document.getElementById('ledger-wallet');
+  lw.innerHTML='<option value="all">All Wallets</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  lw.value=activeWallet;
   // overview wallet filter
   const ovSel=document.getElementById('ov-wallet-filter');
   if(ovSel){const prev=ovSel.value;ovSel.innerHTML='<option value="">All Wallets</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(names.includes(prev))ovSel.value=prev;}
 }
 
 function openWalletModal(){
+  walletAction=null;
   renderWalletMgr();
   document.getElementById('wallet-modal').classList.remove('hidden');
   document.getElementById('new-wallet-name').value='';
@@ -1605,9 +1578,52 @@ function selectSwatch(c){
   document.querySelectorAll('.color-swatch').forEach(s=>s.classList.toggle('selected',s.style.background===c||s.style.backgroundColor===c));
 }
 
+let walletAction=null; // {i, mode:'edit'|'delete'}
+
 function renderWalletMgr(){
   const c=document.getElementById('wallet-mgr-list');
-  c.innerHTML=walletsDb.map((w,i)=>`<div class="wallet-mgr-row"><div class="wallet-dot" style="background:${w.color}"></div><div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${esc(w.name)}</div>${walletsDb.length>1?`<button class="btn-danger" onclick="removeWallet(${i})">✕</button>`:''}</div>`).join('');
+  c.innerHTML=walletsDb.map((w,i)=>{
+    const dot=`<div class="wallet-dot" style="background:${esc(w.color)}"></div>`;
+    const cancel=`<button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="setWalletAction()">Cancel</button>`;
+    if(walletAction&&walletAction.i===i&&walletAction.mode==='edit')
+      return `<div class="wallet-mgr-row">${dot}<input type="text" id="edit-wallet-name" value="${esc(w.name).replace(/"/g,'&quot;')}" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')renameWallet(${i})"><button class="btn-ghost" style="padding:6px 10px;font-size:12px;color:var(--green)" onclick="renameWallet(${i})">Save</button>${cancel}</div>`;
+    if(walletAction&&walletAction.i===i&&walletAction.mode==='delete')
+      return `<div class="wallet-mgr-row" style="flex-wrap:wrap"><div style="width:100%;font-size:12px">“${esc(w.name)}” has records. Move them to:</div><select id="move-wallet-to" style="flex:1;min-width:0">${walletsDb.filter((_,j)=>j!==i).map(o=>`<option>${esc(o.name)}</option>`).join('')}</select><button class="btn-danger" onclick="deleteWallet(${i},document.getElementById('move-wallet-to').value)">Move &amp; delete</button>${cancel}</div>`;
+    return `<div class="wallet-mgr-row">${dot}<div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${esc(w.name)}</div><button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="setWalletAction(${i},'edit')">Edit</button>${walletsDb.length>1?`<button class="btn-danger" style="color:var(--red);font-size:12px" onclick="removeWallet(${i})">Delete</button>`:''}</div>`;
+  }).join('');
+}
+
+function setWalletAction(i,mode){
+  walletAction=mode?{i,mode}:null;
+  renderWalletMgr();
+  const input=document.getElementById('edit-wallet-name');
+  if(input)input.focus();
+}
+
+// Point every saved record at the new wallet name
+function moveWalletRecords(from,to){
+  db.forEach(e=>{
+    if(e.wallet===from)e.wallet=to;
+    if(e.isTransfer){
+      if(e.desc===`Transfer to ${from}`)e.desc=`Transfer to ${to}`;
+      if(e.desc===`Transfer from ${from}`)e.desc=`Transfer from ${to}`;
+    }
+  });
+  quickDb.forEach(q=>{if(q.wallet===from){q.wallet=to;q.key=`${q.desc}|${q.cat}|${to}`;}});
+  quickDb=quickDb.filter((q,n)=>quickDb.findIndex(x=>x.key===q.key)===n);
+  saveQuick();renderQuick();
+  if(activeWallet===from)activeWallet=to;
+}
+
+function renameWallet(i){
+  const old=walletsDb[i].name;
+  const name=document.getElementById('edit-wallet-name').value.trim();
+  if(!name){toast('Enter wallet name');return;}
+  if(walletsDb.some((w,j)=>j!==i&&w.name.toLowerCase()===name.toLowerCase())){toast('Wallet already exists');return;}
+  walletsDb[i]={...walletsDb[i],name};
+  moveWalletRecords(old,name);
+  saveWallets();walletAction=null;renderWalletMgr();rebuildWalletDropdowns();save();
+  toast('Wallet updated ✓');
 }
 
 function addWallet(){
@@ -1623,10 +1639,18 @@ function addWallet(){
 
 function removeWallet(i){
   const w=walletsDb[i];
-  const hasTx=db.some(e=>e.wallet===w.name);
-  if(!confirm(hasTx?`"${w.name}" has transactions. Remove it anyway?`:`Remove wallet "${w.name}"?`))return;
-  walletsDb.splice(i,1);saveWallets();renderWalletMgr();
-  toast(`Removed "${w.name}"`);
+  if(db.some(e=>e.wallet===w.name)){setWalletAction(i,'delete');return;}
+  if(confirm(`Delete wallet "${w.name}"?`))deleteWallet(i);
+}
+
+function deleteWallet(i,moveTo){
+  const name=walletsDb[i].name;
+  if(moveTo)moveWalletRecords(name,moveTo);
+  else{quickDb=quickDb.filter(q=>q.wallet!==name);saveQuick();renderQuick();}
+  if(activeWallet===name)activeWallet='all';
+  walletsDb.splice(i,1);saveWallets();walletAction=null;renderWalletMgr();rebuildWalletDropdowns();
+  setWallet(activeWallet);save();
+  toast(`Deleted "${name}"`);
 }
 
 // ── EDIT TRANSACTION ────────────────────────────────────────────────────────

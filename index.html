@@ -188,11 +188,6 @@ select option { background: #343434; }
 .nw-val.blurred { filter: blur(8px); }
 .nw-sub { font-size: 10px; color: var(--muted); margin-top: 6px; }
 
-.velocity-wrap { display: flex; align-items: flex-end; gap: 6px; height: 100px; padding-top: 4px; }
-.vel-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
-.vel-bar { width: 100%; border-radius: 4px 4px 0 0; transition: height 0.4s ease; min-height: 4px; position: relative; cursor: pointer; }
-.vel-bar:hover::after { content: attr(data-val); position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 800; color: var(--accent); white-space: nowrap; background: var(--surface); padding: 2px 5px; border-radius: 4px; }
-.vel-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
 .trend-bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 2px; }
 
 .empty { text-align: center; padding: 28px 0; color: var(--muted); font-size: 12px; font-weight: 500; }
@@ -324,6 +319,21 @@ nav { border-top: 0.5px solid var(--border); box-shadow: none; -webkit-backdrop-
 .btn-primary:active { opacity: 0.7; }
 .nav-item.active { color: #FFFFFF; }
 .pin-dot.filled { background: #FFFFFF; border-color: #FFFFFF; }
+
+/* ===== Grouped ledger, swipe rows, ring ===== */
+.day-head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.day-head:first-child { padding-top: 12px; }
+.day-total { font-size: 12px; font-weight: 500; }
+.swipe-row { position: relative; overflow: hidden; border-bottom: 0.5px solid var(--border); }
+.swipe-row:last-child { border-bottom: none; }
+.swipe-content { position: relative; z-index: 1; background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 0; touch-action: pan-y; cursor: pointer; }
+.swipe-act { position: absolute; top: 0; bottom: 0; width: 84px; display: flex; align-items: center; justify-content: center; border: none; color: #fff; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
+.swipe-act.edit { left: 0; background: #636366; }
+.swipe-act.del { right: 0; background: #FF453A; }
+.ring { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+.ring svg circle:last-child { transition: stroke-dashoffset 0.7s cubic-bezier(.3,.7,.2,1), stroke 0.3s; }
+.ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+.ledger-scroll { max-height: 520px; }
 </style>
 </head>
 <body>
@@ -550,13 +560,20 @@ nav { border-top: 0.5px solid var(--border); box-shadow: none; -webkit-backdrop-
       </div>
     </div>
 
-    <div class="card" style="padding:14px 18px">
-      <div class="card-title">
-        <span>Money Efficiency</span>
-        <span id="ov-eff-pct" style="font-size:13px;font-weight:800;color:var(--accent)">0%</span>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:18px">
+        <div class="ring">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="40" fill="none" stroke="var(--surface3)" stroke-width="9"/>
+            <circle id="ov-eff-bar" cx="48" cy="48" r="40" fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" transform="rotate(-90 48 48)"/>
+          </svg>
+          <div class="ring-center" id="ov-eff-pct">0%</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="card-title" style="margin-bottom:6px"><span>Money Efficiency</span></div>
+          <div id="ov-eff-note" style="font-size:13px;color:var(--muted);line-height:1.45">Percentage of income retained this month</div>
+        </div>
       </div>
-      <div id="ov-eff-note" style="font-size:10px;color:var(--muted);margin-bottom:8px">Percentage of income retained this month</div>
-      <div class="prog-track"><div class="prog-fill" id="ov-eff-bar" style="background:var(--accent);width:0%"></div></div>
     </div>
 
     <div class="card">
@@ -569,17 +586,6 @@ nav { border-top: 0.5px solid var(--border); box-shadow: none; -webkit-backdrop-
         <div id="trend-bars" style="flex:1;display:flex;align-items:flex-end;gap:4px;height:100%"></div>
       </div>
       <div class="empty hidden" id="trend-empty">No data yet</div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>Spend Velocity · 7 Days</span>
-        <div style="display:flex;gap:10px">
-          <span id="vel-avg" style="font-size:10px;font-weight:700;color:var(--muted)">Avg ₵0</span>
-          <span id="vel-today" style="font-size:10px;font-weight:700;color:var(--purple)"></span>
-        </div>
-      </div>
-      <div class="velocity-wrap" id="velocity-bars"></div>
     </div>
 
     <div class="card">
@@ -855,16 +861,66 @@ function renderLedger(){
   empty.classList.add('hidden');
   const now=new Date();
   const thisMonthLogged=new Set(db.filter(e=>{const[ey,em]=e.date.split('-');return parseInt(em)-1===now.getMonth()&&parseInt(ey)===now.getFullYear()&&e.isRecurring;}).map(e=>e.desc+'|'+e.wallet));
-  body.innerHTML=data.map(e=>{
-    const isExp=e.type==='expense'&&!e.isTransfer;
-    const isInc=e.type==='income'&&!e.isTransfer;
-    const color=e.isTransfer?'var(--sky)':isInc?'var(--green)':'var(--red)';
-    const prefix=isExp?'−':isInc?'+':'';
-    const isOverdue=e.isRecurring&&!thisMonthLogged.has(e.desc+'|'+e.wallet)&&new Date(e.date).getMonth()!==now.getMonth();
-    const tags=(e.isTransfer?'<span class="tag tag-transfer">transfer</span>':'')+(e.isRecurring?'<span class="tag tag-recurring">recurring</span>':'')+(e.type==='lend'||e.type==='repay'||e.type==='writeoff'?'<span class="tag tag-loan">loan</span>':'')+(isOverdue?'<span class="tag tag-overdue">overdue</span>':'');
-    return `<div class="ledger-item"><div style="flex:1;min-width:0"><div class="ledger-desc">${esc(e.desc)}</div><div class="ledger-meta">${e.date.replace(/-/g,'/')} · ${esc(e.cat||'')}${tags}</div></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><div class="ledger-amt" style="color:${color}">${prefix}${fmt(e.amt)}</div><button class="btn-danger" style="color:rgba(209,209,214,0.4)" onclick="openEdit(${e.id})">✎</button><button class="btn-danger" onclick="deleteEntry(${e.id})">✕</button></div></div>`;
+  const groups=[];
+  data.forEach(e=>{let g=groups[groups.length-1];if(!g||g.date!==e.date){g={date:e.date,items:[]};groups.push(g);}g.items.push(e);});
+  body.innerHTML=groups.map(g=>{
+    const net=g.items.reduce((s,e)=>e.isTransfer?s:e.type==='income'?s+e.amt:e.type==='expense'?s-e.amt:s,0);
+    const head=`<div class="day-head"><span>${dayLabel(g.date)}</span><span class="day-total">${net===0?'':(net<0?'−':'+')+fmt(net)}</span></div>`;
+    const rows=g.items.map(e=>{
+      const isExp=e.type==='expense'&&!e.isTransfer;
+      const isInc=e.type==='income'&&!e.isTransfer;
+      const color=e.isTransfer?'var(--sky)':isInc?'var(--green)':'var(--red)';
+      const prefix=isExp?'−':isInc?'+':'';
+      const isOverdue=e.isRecurring&&!thisMonthLogged.has(e.desc+'|'+e.wallet)&&new Date(e.date).getMonth()!==now.getMonth();
+      const tags=(e.isTransfer?'<span class="tag tag-transfer">transfer</span>':'')+(e.isRecurring?'<span class="tag tag-recurring">recurring</span>':'')+(e.type==='lend'||e.type==='repay'||e.type==='writeoff'?'<span class="tag tag-loan">loan</span>':'')+(isOverdue?'<span class="tag tag-overdue">overdue</span>':'');
+      return `<div class="swipe-row"><button class="swipe-act edit" onclick="openEdit(${e.id})">Edit</button><button class="swipe-act del" onclick="deleteEntry(${e.id})">Delete</button><div class="swipe-content" data-id="${e.id}"><div style="flex:1;min-width:0"><div class="ledger-desc">${esc(e.desc)}</div><div class="ledger-meta">${esc(e.cat||'')}${tags}</div></div><div class="ledger-amt" style="color:${color}">${prefix}${fmt(e.amt)}</div></div></div>`;
+    }).join('');
+    return head+rows;
   }).join('');
 }
+
+function dayLabel(ds){
+  const [y,m,d]=ds.split('-').map(Number);
+  const dt=new Date(y,m-1,d);const t=new Date();t.setHours(0,0,0,0);
+  const diff=Math.round((t-dt)/86400000);
+  const base=dt.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  return diff===0?'Today':diff===1?'Yesterday':base;
+}
+
+(function initSwipe(){
+  const body=document.getElementById('ledger-body');
+  const MAX=84;let cur=null,sx=0,sy=0,base=0,dx=0,dragging=false,decided=false,moved=false;
+  function closeAll(except){body.querySelectorAll('.swipe-content').forEach(el=>{if(el!==except&&(el.dataset.open||el.style.transform)){el.style.transition='transform .25s ease';el.style.transform='';el.dataset.open='';}});}
+  body.addEventListener('pointerdown',e=>{
+    const c=e.target.closest('.swipe-content');if(!c)return;
+    closeAll(c);cur=c;sx=e.clientX;sy=e.clientY;
+    base=c.dataset.open==='l'?-MAX:c.dataset.open==='r'?MAX:0;dx=base;dragging=false;decided=false;moved=false;
+  });
+  body.addEventListener('pointermove',e=>{
+    if(!cur)return;
+    const ddx=e.clientX-sx,ddy=e.clientY-sy;
+    if(!decided&&(Math.abs(ddx)>6||Math.abs(ddy)>6)){decided=true;dragging=Math.abs(ddx)>Math.abs(ddy);if(dragging){try{cur.setPointerCapture(e.pointerId);}catch(_){}}}
+    if(!dragging)return;
+    moved=true;dx=Math.max(-MAX-16,Math.min(MAX+16,base+ddx));
+    cur.style.transition='none';cur.style.transform=`translateX(${dx}px)`;
+  });
+  function end(){
+    if(!cur)return;const c=cur;cur=null;
+    if(!dragging)return;
+    c.style.transition='transform .25s ease';
+    if(dx<-MAX/2){c.style.transform=`translateX(${-MAX}px)`;c.dataset.open='l';}
+    else if(dx>MAX/2){c.style.transform=`translateX(${MAX}px)`;c.dataset.open='r';}
+    else{c.style.transform='';c.dataset.open='';}
+  }
+  body.addEventListener('pointerup',end);body.addEventListener('pointercancel',end);
+  body.addEventListener('click',e=>{
+    if(moved){moved=false;return;}
+    if(e.target.closest('.swipe-act'))return;
+    const c=e.target.closest('.swipe-content');if(!c)return;
+    if(c.dataset.open){closeAll();return;}
+    openEdit(Number(c.dataset.id));
+  });
+})();
 
 function deleteEntry(id){if(!confirm('Delete this record?'))return;db=db.filter(e=>e.id!==id);save();toast('Deleted');}
 
@@ -904,11 +960,11 @@ function renderOverview(){
   const effPct=document.getElementById('ov-eff-pct'),effBar=document.getElementById('ov-eff-bar'),effNote=document.getElementById('ov-eff-note');
   const effNeg=eff<0;
   effPct.innerText=(effNeg?'−':'')+Math.abs(eff).toFixed(0)+'%';
-  effPct.style.color=effNeg?'var(--red)':'var(--accent)';
-  effBar.style.width=Math.min(100,Math.abs(eff))+'%';
-  effBar.style.background=effNeg?'var(--red)':'var(--accent)';
+  effPct.style.color=effNeg?'var(--red)':'var(--text)';
+  effBar.style.strokeDashoffset=251.33*(1-Math.min(100,Math.abs(eff))/100);
+  effBar.style.stroke=effNeg?'var(--red)':'var(--text)';
   effNote.innerText=income<=0&&expense>0?'No income recorded this month, so you are spending from savings':(effNeg?`You spent ${fmt(expense-income)} more than you earned this month`:'Percentage of income retained this month');
-  renderCatChart();renderTrend();renderVelocity();
+  renderCatChart();renderTrend();
 }
 
 function renderCatChart(){
@@ -956,17 +1012,6 @@ function renderTrend(){
   document.getElementById('trend-empty').classList.toggle('hidden',hasData);
   document.getElementById('trend-y').innerHTML=`<span>${fmt(maxVal)}</span><span>${fmt(maxVal/2)}</span><span>₵0</span>`;
   document.getElementById('trend-bars').innerHTML=months.map(m=>`<div class="trend-bar-group"><div style="display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;height:84px"><div style="width:40%;background:var(--green);border-radius:3px 3px 0 0;height:${Math.max(2,(m.inc/maxVal)*100)}%;opacity:0.85" title="Income ${fmt(m.inc)}"></div><div style="width:40%;background:var(--red);border-radius:3px 3px 0 0;height:${Math.max(2,(m.exp/maxVal)*100)}%;opacity:0.85" title="Expense ${fmt(m.exp)}"></div></div><span style="font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase">${m.label}</span></div>`).join('');
-}
-
-function renderVelocity(){
-  const today=new Date();const days=[];
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(today.getDate()-i);const ds=d.toISOString().split('T')[0];const val=db.filter(e=>e.date===ds&&e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);days.push({label:d.toLocaleDateString('en-US',{weekday:'short'}),val,isToday:i===0});}
-  const maxVal=Math.max(...days.map(d=>d.val),1);
-  const avg=days.reduce((s,d)=>s+d.val,0)/7;
-  document.getElementById('vel-avg').innerText=`Avg ${fmt(avg)}`;
-  const todaySpend=days.find(d=>d.isToday)?.val||0;
-  document.getElementById('vel-today').innerText=todaySpend>0?`Today ${fmt(todaySpend)}`:'';
-  document.getElementById('velocity-bars').innerHTML=days.map(d=>`<div class="vel-bar-col"><div class="vel-bar" style="height:${Math.max(4,(d.val/maxVal)*88)}px;background:${d.isToday?'var(--purple)':d.val===0?'rgba(20,184,166,0.3)':'var(--accent)'};" data-val="${d.val===0?'FREE':fmt(d.val)}"></div><span class="vel-label" style="color:${d.isToday?'var(--purple)':'var(--muted)'}">${d.label}</span></div>`).join('');
 }
 
 function openLimitModal(){

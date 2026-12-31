@@ -965,6 +965,7 @@ function learnQuick(cat,desc,amt,type,wallet){
 
 function renderQuick(){
   const row=document.getElementById('quick-row');
+  if(!row)return;
   if(!quickDb.length){row.innerHTML='';return;}
   row.innerHTML=quickDb.slice(0,6).map(q=>`<div class="quick-chip" onclick="quickAdd('${esc(q.key)}')">${esc(q.desc)} · ${fmt(q.amt)}</div>`).join('');
 }

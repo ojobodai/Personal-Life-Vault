@@ -557,8 +557,10 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
     <div class="card">
       <div class="card-title">New Transaction</div>
       <div class="field-row">
-        <input type="number" id="f-amt" style="font-size:28px;font-weight:700;text-align:center;padding:14px" step="0.01" inputmode="decimal" placeholder="Amount ₵">
+        <input type="number" id="f-amt" oninput="updateLeft()" style="font-size:28px;font-weight:700;text-align:center;padding:14px" step="0.01" inputmode="decimal" placeholder="Amount ₵">
       </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:0 2px 8px;cursor:pointer"><input type="checkbox" id="f-left" onchange="updateLeft()" style="width:18px;height:18px;margin:0">Use balance left</label>
+      <div id="f-left-hint" class="hidden" style="font-size:13px;color:var(--muted);margin:0 2px 10px" aria-live="polite"></div>
       <div class="field-row c2">
         <select id="f-type" onchange="onTypeChange()">
           <option value="expense">Expense</option>
@@ -566,10 +568,10 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
           <option value="transfer">Transfer</option>
           <option value="loan">Loan</option>
         </select>
-        <select id="f-wallet"></select>
+        <select id="f-wallet" onchange="updateLeft()"></select>
       </div>
       <div class="field-row c2">
-        <select id="f-cat"></select>
+        <select id="f-cat" onchange="updateLeft()"></select>
         <div id="f-towallet-wrap" style="display:none">
           <select id="f-towallet"></select>
         </div>
@@ -882,6 +884,7 @@ function showScreen(name){
 }
 
 function onTypeChange(){
+  setTimeout(updateLeft);
   const type=document.getElementById('f-type').value;
   document.getElementById('f-towallet-wrap').style.display=type==='transfer'?'block':'none';
   document.getElementById('f-desc').style.display=type==='transfer'?'none':'block';
@@ -899,6 +902,37 @@ function buildCatDrop(type){
 }
 
 
+function walletBalance(name){
+  return db.filter(e=>e.wallet===name).reduce((s,e)=>e.type==='income'||e.type==='repay'?s+e.amt:e.type==='expense'||e.type==='lend'?s-e.amt:s,0);
+}
+// Money coming in raises what is left; everything else lowers it
+function leftInfo(){
+  let type=document.getElementById('f-type').value;
+  if(type==='loan')type=document.getElementById('f-cat').value;
+  const bal=walletBalance(document.getElementById('f-wallet').value);
+  const left=parseFloat(document.getElementById('f-amt').value);
+  const incoming=type==='income'||type==='repay';
+  const diff=Math.round((incoming?left-bal:bal-left)*100)/100;
+  const word={expense:'Spent',income:'Received',transfer:'Moving',lend:'Lending',repay:'Paid back'}[type];
+  return {type,bal,left,diff,word,incoming};
+}
+function updateLeft(){
+  const on=document.getElementById('f-left').checked;
+  const hint=document.getElementById('f-left-hint');
+  document.getElementById('f-amt').placeholder=on?'What is left ₵':'Amount ₵';
+  hint.classList.toggle('hidden',!on);
+  if(!on)return;
+  const {type,bal,left,diff,word,incoming}=leftInfo();
+  let t=`In this wallet: ${bal<0?'−':''}${fmt(bal)}`;
+  if(!isNaN(left)){
+    if(diff>0)t+=` · ${word}: ${fmt(diff)}`;
+    else if(diff===0)t+=' · No change';
+    else if(type==='expense')t+=` · ${fmt(diff)} more than expected, will be saved as income`;
+    else t+=incoming?' · Enter more than the current balance':' · Enter less than the current balance';
+  }
+  hint.innerText=t;
+}
+
 function saveEntry(){
   let type=document.getElementById('f-type').value;
   const wallet=document.getElementById('f-wallet').value;
@@ -908,9 +942,22 @@ function saveEntry(){
     if(!document.getElementById('f-desc').value.trim()){toast("Enter the person's name");return;}
   }
   const desc=document.getElementById('f-desc').value.trim()||cat;
-  const amt=parseFloat(document.getElementById('f-amt').value);
+  let amt=parseFloat(document.getElementById('f-amt').value);
   const date=localToday();
+  let extra=false;
+  if(document.getElementById('f-left').checked){
+    const L=leftInfo();
+    if(isNaN(L.left)||L.left<0){toast('Enter what is left');return;}
+    if(L.diff===0){toast('Nothing has changed');return;}
+    if(L.diff<0){
+      if(L.type!=='expense'){toast(L.incoming?'Enter more than the current balance':'Enter less than the current balance');return;}
+      if(!confirm(`You have ${fmt(L.diff)} more than expected. Save it as income?`))return;
+      extra=true;
+    }
+    amt=Math.abs(L.diff);
+  }
   if(!amt||amt<=0){toast('Enter a valid amount');return;}
+  if(extra){type='income';cat='Other';}
   if(type==='transfer'){
     const to=document.getElementById('f-towallet').value;
     if(!to||to===wallet){toast('Pick a different destination wallet');return;}
@@ -922,6 +969,7 @@ function saveEntry(){
   save();
   document.getElementById('f-amt').value='';
   document.getElementById('f-desc').value='';
+  updateLeft();
   showCheck();toast('Saved ✓');
 }
 

@@ -6,40 +6,33 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hub">
-<meta name="theme-color" content="#0C0F1A">
+<meta name="apple-mobile-web-app-title" content="Finance">
+<meta name="theme-color" content="#222222">
 <meta name="format-detection" content="telephone=no">
-<title>Hub · Beyond Numbers</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Finance</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: #0C0F1A;
-  --surface: #141824;
-  --surface2: #1C2235;
-  --surface3: #232840;
-  --border: rgba(255,255,255,0.06);
-  --border2: rgba(255,255,255,0.1);
-  --text: #E8EDF5;
-  --muted: #4A5568;
-  --accent: #5B6EF5;
+  --bg: #222222;
+  --surface: #2B2B2B;
+  --surface2: #343434;
+  --surface3: #3E3E3E;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.16);
+  --text: #FFFFFF;
+  --muted: #9A9A9F;
+  --accent: #D1D1D6;
   --green: #10B981;
   --red: #F43F5E;
   --amber: #F59E0B;
   --teal: #14B8A6;
-  --sky: #0EA5E9;
-  --purple: #A855F7;
+  --sky: #A1A1A6;
+  --purple: #E5E5E7;
   --radius: 18px;
   --radius-sm: 10px;
 }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
-body { background:
-  radial-gradient(900px 480px at 15% -8%, rgba(91,110,245,0.14), transparent 60%),
-  radial-gradient(700px 420px at 100% 0%, rgba(168,85,247,0.10), transparent 55%),
-  var(--bg);
-  background-attachment: fixed;
-}
+body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 99px; }
@@ -51,12 +44,12 @@ body { background:
 nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 700px;
-  background: rgba(14,17,28,0.97); backdrop-filter: blur(24px);
+  background: rgba(34,34,34,0.85); backdrop-filter: blur(24px);
   border-top: 1px solid var(--border); display: flex; z-index: 50;
   padding: 8px 0 max(8px, env(safe-area-inset-bottom));
   box-shadow: 0 -8px 24px -12px rgba(0,0,0,0.6);
 }
-.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer; transition: all 0.2s; border: none; background: none; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer; transition: all 0.2s; border: none; background: none; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; }
 .nav-item.active { color: var(--accent); transform: translateY(-1px); }
 .nav-item svg { width: 20px; height: 20px; stroke-width: 1.8; }
 .nav-label { font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -64,18 +57,18 @@ nav {
 .nav-item.active .nav-indicator { opacity: 1; }
 
 .logo-area { padding: 22px 20px 10px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, var(--bg) 75%, transparent); }
-.logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.8px; background: linear-gradient(135deg, #5B6EF5 0%, #A855F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.8px; background: linear-gradient(135deg, #D1D1D6 0%, #A855F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .logo-sub { font-size: 9px; color: var(--muted); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 1px; }
 .header-actions { display: flex; gap: 7px; }
 .icon-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); transition: all 0.2s; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.4); }
-.icon-btn:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(91,110,245,0.4); }
+.icon-btn:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(209,209,214,0.4); }
 
 .screen-header { padding: 22px 20px 10px; position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, var(--bg) 80%, transparent); }
 .screen-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
 .screen-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 3px; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 0 16px 12px; box-shadow: 0 8px 24px -12px rgba(0,0,0,0.45); transition: border-color 0.2s; position: relative; overflow: hidden; }
-.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(91,110,245,0.55), rgba(168,85,247,0.45), transparent); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(209,209,214,0.55), rgba(168,85,247,0.45), transparent); }
 .card-title { font-size: 10px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
 
 .metric-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 16px 14px; }
@@ -89,27 +82,27 @@ nav {
 .field-row.c2 { grid-template-columns: 1fr 1fr; }
 .field-row.c3 { grid-template-columns: 1fr 1fr 1fr; }
 
-select, input[type=text], input[type=number], input[type=date], textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--text); outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; }
+select, input[type=text], input[type=number], input[type=date], textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 13px; font-weight: 500; color: var(--text); outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; }
 select:hover, input:hover, textarea:hover { border-color: var(--border2); }
-select:focus, input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,110,245,0.12); }
-select option { background: #1C2235; }
+select:focus, input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(209,209,214,0.12); }
+select option { background: #343434; }
 
-.btn-primary { background: linear-gradient(135deg, #5B6EF5 0%, #7C5CF5 100%); border: none; border-radius: var(--radius-sm); padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; width: 100%; box-shadow: 0 6px 16px -6px rgba(91,110,245,0.55); }
+.btn-primary { background: linear-gradient(135deg, #D1D1D6 0%, #D1D1D6 100%); border: none; border-radius: var(--radius-sm); padding: 12px 20px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 13px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s; width: 100%; box-shadow: 0 6px 16px -6px rgba(209,209,214,0.55); }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-primary:active { transform: scale(0.98); }
-.btn-ghost { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 14px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.btn-ghost { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 14px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }
 .btn-ghost:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
 .btn-danger { background: none; border: none; color: rgba(244,63,94,0.3); cursor: pointer; font-size: 14px; padding: 4px 6px; transition: color 0.2s; line-height: 1; }
 .btn-danger:hover { color: var(--red); }
 
 .quick-row { display: flex; gap: 7px; overflow-x: auto; padding: 0 16px 4px; scrollbar-width: none; margin-bottom: 6px; }
 .quick-row::-webkit-scrollbar { display: none; }
-.quick-chip { flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 7px 13px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.quick-chip { flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 7px 13px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 11px; color: var(--muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
 .quick-chip:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
 
 .tab-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 16px; }
 .tab-pill { padding: 6px 13px; border-radius: 99px; font-size: 10px; font-weight: 700; border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer; transition: all 0.2s; }
-.tab-pill.active { background: linear-gradient(135deg, rgba(91,110,245,0.28), rgba(168,85,247,0.2)); border-color: var(--accent); color: var(--text); box-shadow: 0 4px 12px -6px rgba(91,110,245,0.45); }
+.tab-pill.active { background: linear-gradient(135deg, rgba(209,209,214,0.28), rgba(255,255,255,0.05)); border-color: var(--accent); color: var(--text); box-shadow: 0 4px 12px -6px rgba(209,209,214,0.45); }
 .tab-pill:hover:not(.active) { border-color: var(--border2); color: var(--text); }
 
 .month-nav { display: flex; align-items: center; gap: 8px; margin: 6px 16px; }
@@ -128,10 +121,10 @@ select option { background: #1C2235; }
 @keyframes fadeIn { from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)} }
 .ledger-desc { font-size: 13px; font-weight: 600; }
 .ledger-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
-.ledger-amt { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; text-align: right; }
+.ledger-amt { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; font-size: 13px; font-weight: 500; text-align: right; }
 .tag { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 20px; display: inline-block; margin-left: 4px; vertical-align: middle; }
 .tag-transfer { background: rgba(14,165,233,0.15); color: var(--sky); }
-.tag-recurring { background: rgba(91,110,245,0.15); color: #818CF8; }
+.tag-recurring { background: rgba(209,209,214,0.15); color: #A1A1A6; }
 .tag-overdue { background: rgba(244,63,94,0.15); color: var(--red); animation: pulse 1.8s infinite; }
 .tag-loan { background: rgba(245,158,11,0.15); color: var(--amber); }
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
@@ -179,20 +172,17 @@ select option { background: #1C2235; }
 .loan-row:last-child { border-bottom: none; }
 .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); background: transparent; transition: all 0.15s; }
 .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
-.pin-key { height: 60px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; font-size: 20px; font-weight: 700; color: var(--text); cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.pin-key { height: 60px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; font-size: 20px; font-weight: 700; color: var(--text); cursor: pointer; transition: all 0.15s; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', sans-serif; }
 .pin-key:active { background: var(--surface3); transform: scale(0.94); }
 .pin-del { font-size: 16px; }
 .wallet-mgr-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .wallet-mgr-row:last-child { border-bottom: none; }
 .color-swatch { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all 0.15s; flex-shrink: 0; }
 .color-swatch.selected { border-color: white; transform: scale(1.15); }
-.benefit-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.benefit-item:last-child { border-bottom: none; }
-.benefit-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
 .recurring-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 12px; margin-bottom: 7px; }
 
 .nw-hero { text-align: center; padding: 28px 20px; background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 120%); border: 1px solid var(--border); border-radius: var(--radius); margin: 16px 16px 12px; cursor: pointer; box-shadow: 0 10px 30px -16px rgba(0,0,0,0.55); position: relative; overflow: hidden; }
-.nw-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(91,110,245,0.55), rgba(168,85,247,0.45), transparent); }
+.nw-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(209,209,214,0.55), rgba(168,85,247,0.45), transparent); }
 .nw-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
 .nw-val { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -1px; transition: filter 0.25s; }
 .nw-val.blurred { filter: blur(8px); }
@@ -213,7 +203,7 @@ select option { background: #1C2235; }
 
 .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); z-index: 200; display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
 .modal-sheet { background: var(--surface); border: 1px solid var(--border2); border-radius: 24px; padding: 24px; width: 100%; max-width: 500px; animation: slideUp 0.28s ease; box-shadow: 0 -20px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03); position: relative; overflow: hidden; }
-.modal-sheet::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(91,110,245,0.6), rgba(168,85,247,0.5), transparent); }
+.modal-sheet::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(209,209,214,0.6), rgba(168,85,247,0.5), transparent); }
 @keyframes slideUp{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 .modal-title { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
 .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
@@ -258,17 +248,82 @@ input[type=date] { min-width: 0; }
 .reminder-title { font-size: 13px; font-weight: 700; }
 .reminder-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 
-/* ===== Grey dark theme ===== */
-html[data-theme="grey"] {
-  --bg: #222222; --surface: #2B2B2B; --surface2: #333333; --surface3: #3D3D3D;
-  --border: rgba(255,255,255,0.09); --border2: rgba(255,255,255,0.17);
-  --text: #FFFFFF; --muted: #9C9C9C;
-}
-html[data-theme="grey"] body { background: radial-gradient(900px 480px at 15% -8%, rgba(255,255,255,0.045), transparent 60%), #222222; background-attachment: fixed; }
-html[data-theme="grey"] nav { background: rgba(34,34,34,0.97); }
-html[data-theme="grey"] select option { background: #333333; }
-html[data-theme="grey"] .card::before, html[data-theme="grey"] .nw-hero::before, html[data-theme="grey"] .modal-sheet::before { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); }
-html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow: 0 8px 24px -14px rgba(0,0,0,0.6); }
+
+/* ===== iOS design layer ===== */
+:root { --radius: 16px; --radius-sm: 12px; }
+body { font-variant-numeric: tabular-nums; letter-spacing: -0.1px; }
+.card::before, .nw-hero::before, .modal-sheet::before { display: none !important; }
+.card { border: none; background: var(--surface); box-shadow: none; border-radius: 16px; padding: 16px; }
+.card-title { text-transform: none; letter-spacing: -0.2px; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+.card-title .btn-ghost { font-weight: 600; }
+.logo-area, .screen-header { background: rgba(34,34,34,0.82); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); border-bottom: 0.5px solid var(--border); padding-bottom: 12px; margin-bottom: 8px; }
+.screen-title { font-size: 30px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1; }
+.screen-sub { font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 400; }
+.header-actions { background: var(--surface); border-radius: 12px; padding: 2px; gap: 0; }
+.icon-btn { background: transparent; border: none; box-shadow: none; border-radius: 10px; width: 36px; height: 36px; color: var(--muted); }
+.icon-btn:hover, .icon-btn:active { background: var(--surface2); color: var(--text); transform: none; box-shadow: none; }
+.metric-box { border: none; box-shadow: none; border-radius: 16px; }
+.metric-label { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; }
+.metric-val { font-size: 17px; font-weight: 700; }
+.nw-hero { border: none; box-shadow: none; background: var(--surface); }
+.nw-label { text-transform: none; letter-spacing: 0; }
+.btn-primary { background: var(--accent); box-shadow: none; border-radius: 12px; font-weight: 600; letter-spacing: -0.2px; }
+.btn-primary:hover { filter: none; }
+.btn-primary:active { opacity: 0.8; transform: none; }
+.btn-ghost { background: var(--surface2); border: none; color: var(--accent); font-weight: 600; border-radius: 10px; }
+.btn-ghost:hover { transform: none; border: none; color: var(--accent); }
+.btn-ghost:active { opacity: 0.6; }
+.modal-actions .btn-ghost { color: var(--text); }
+select, input[type=text], input[type=number], input[type=date], textarea { background: var(--surface2); border: none; border-radius: 12px; }
+select:hover, input:hover, textarea:hover { border: none; }
+select:focus, input:focus, textarea:focus { box-shadow: 0 0 0 2px var(--accent); }
+.tab-row { background: var(--surface); border-radius: 11px; padding: 2px; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.tab-row::-webkit-scrollbar { display: none; }
+.tab-pill { flex: 1; text-align: center; white-space: nowrap; background: transparent; border: none; border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 500; color: var(--text); box-shadow: none; }
+.tab-pill.active { background: var(--surface3); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.35); border: none; }
+.tab-pill:hover:not(.active) { color: var(--text); border: none; }
+.quick-chip { background: var(--surface); border: none; color: var(--text); font-size: 12px; font-weight: 500; }
+.quick-chip:hover { transform: none; border: none; }
+.month-btn { background: var(--surface); border: none; color: var(--accent); border-radius: 10px; }
+.month-btn:hover { transform: none; border: none; color: var(--accent); }
+.month-name { font-size: 15px; font-weight: 600; }
+.ledger-item { border-bottom: 0.5px solid var(--border); }
+.ledger-item:hover { background: transparent; }
+.ledger-desc { font-size: 15px; font-weight: 500; }
+.ledger-meta { font-size: 12px; }
+.ledger-amt { font-size: 15px; font-weight: 600; }
+.wallet-row:hover { background: transparent; }
+.goal-card { border: none; }
+.pace-stat { border: none; border-radius: 12px; background: var(--surface2); }
+.pace-stat-label { font-size: 10px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.pace-track { border: none; background: var(--surface2); }
+.reminder { border-radius: 16px; }
+.reminder-ico { display: flex; color: var(--amber); }
+.reminder.late .reminder-ico { color: var(--red); }
+nav { border-top: 0.5px solid var(--border); box-shadow: none; -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); padding-top: 6px; }
+.nav-item { gap: 3px; transform: none !important; }
+.nav-item svg { stroke-width: 1.7; }
+.nav-label { text-transform: none; letter-spacing: 0; font-size: 10px; font-weight: 500; }
+.nav-indicator { display: none; }
+.modal-bg { background: rgba(0,0,0,0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal-sheet { background: var(--surface); border: none; border-radius: 22px 22px 18px 18px; box-shadow: none; }
+.modal-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; text-align: center; }
+.pin-key { background: var(--surface2); border: none; border-radius: 50%; width: 72px; height: 72px; font-weight: 500; }
+.prog-track { height: 6px; }
+.empty { font-size: 13px; }
+#toast { background: rgba(60,60,60,0.95); border: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.logo-area > div:first-child { min-width: 0; }
+.logo-area .screen-sub { white-space: nowrap; }
+.header-actions { flex-shrink: 0; }
+.icon-btn { width: 34px; height: 34px; }
+.empty { padding: 18px 0; }
+.card-title > span:first-child { flex: 1; min-width: 0; }
+.wallet-row, .ledger-item { border-radius: 0; }
+.month-btn { font-size: 17px; }
+.btn-primary { background: #E5E5E7; color: #1C1C1E; }
+.btn-primary:active { opacity: 0.7; }
+.nav-item.active { color: #FFFFFF; }
+.pin-dot.filled { background: #FFFFFF; border-color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -278,7 +333,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 <!-- PIN LOCK SCREEN -->
 <div id="pin-screen" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:0">
   <div style="text-align:center;margin-bottom:32px">
-    <div style="font-size:28px;font-weight:800;background:linear-gradient(135deg,#5B6EF5 0%,#A855F7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Hub</div>
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text)"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
     <div style="font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px">Enter PIN to unlock</div>
   </div>
   <div id="pin-dots" style="display:flex;gap:14px;margin-bottom:32px">
@@ -296,7 +351,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 <!-- PIN SETUP MODAL -->
 <div id="pin-setup-modal" class="modal-bg hidden">
   <div class="modal-sheet">
-    <div class="modal-title" id="pin-setup-title">🔐 Set PIN</div>
+    <div class="modal-title" id="pin-setup-title">Set PIN</div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:14px" id="pin-setup-sub">Enter a 4-digit PIN to lock the app.</p>
     <div id="pin-setup-dots" style="display:flex;gap:14px;justify-content:center;margin-bottom:16px">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
@@ -317,7 +372,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 <!-- WALLET MANAGER MODAL -->
 <div id="wallet-modal" class="modal-bg hidden">
   <div class="modal-sheet">
-    <div class="modal-title">💳 Manage Wallets</div>
+    <div class="modal-title">Manage Wallets</div>
     <div id="wallet-mgr-list" style="margin-bottom:14px;max-height:220px;overflow-y:auto"></div>
     <div style="display:flex;gap:8px;margin-bottom:4px">
       <input type="text" id="new-wallet-name" placeholder="New wallet name" style="flex:1">
@@ -334,7 +389,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 <!-- EDIT TRANSACTION MODAL -->
 <div id="edit-modal" class="modal-bg hidden">
   <div class="modal-sheet">
-    <div class="modal-title">✏️ Edit Transaction</div>
+    <div class="modal-title">Edit Transaction</div>
     <input type="hidden" id="edit-id">
     <div class="field-row c2">
       <select id="edit-type" onchange="onEditTypeChange()">
@@ -369,14 +424,14 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
   <div id="screen-log" class="screen active">
     <div class="logo-area">
       <div>
-        <div class="logo-text">Hub</div>
-        <div class="logo-sub">Beyond Numbers</div>
+        <div class="screen-title" id="log-title">Log</div>
+        <div class="screen-sub" id="log-date"></div>
       </div>
       <div class="header-actions">
         <div class="icon-btn" onclick="openWalletModal()" title="Wallets">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
         </div>
-        <div class="icon-btn" onclick="openCatsModal()" title="Manage Categories" style="font-size:14px">🏷️</div>
+        <div class="icon-btn" onclick="openCatsModal()" title="Categories"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></div>
         <div class="icon-btn" onclick="openPinSetup()" title="PIN Lock">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
@@ -393,7 +448,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
     </div>
 
     <div id="log-reminder" class="reminder hidden">
-      <div class="reminder-ico">🔔</div>
+      <div class="reminder-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
       <div style="flex:1;min-width:0"><div class="reminder-title" id="reminder-title">Nothing logged today</div><div class="reminder-sub" id="reminder-sub"></div></div>
       <button class="btn-ghost" onclick="reminderLogNow()" style="padding:8px 12px">Log now</button>
       <button class="btn-danger" onclick="dismissReminder()" style="font-size:16px;padding:8px">✕</button>
@@ -474,7 +529,6 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
           <div class="screen-sub" id="ov-month-label"></div>
         </div>
         <div style="display:flex;gap:7px">
-          <button class="month-btn" onclick="toggleTheme()" title="Switch theme">🌓</button>
           <button class="month-btn" onclick="changeMonth(-1)">←</button>
           <button class="month-btn" onclick="changeMonth(1)">→</button>
         </div>
@@ -494,54 +548,6 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
         <div class="metric-label">Net</div>
         <div class="metric-val blurred" id="ov-net">₵0</div>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>📉 Daily Spending Limit <span id="limit-month-label" style="font-weight:400;color:var(--muted);font-size:9px;margin-left:4px"></span></span>
-        <div style="display:flex;gap:6px">
-          <button class="btn-ghost" style="font-size:10px;padding:6px 10px" onclick="openDailyExcludeModal()">Exclude Cats</button>
-          <button class="btn-ghost" style="font-size:10px;padding:6px 12px" onclick="openLimitModal()">Set Limit</button>
-        </div>
-      </div>
-      <div class="empty hidden" id="limit-empty">Set a daily spending limit to start tracking — e.g. ₵20/day</div>
-      <div id="limit-content" class="pace-wrap">
-        <div class="pace-stats">
-          <div class="pace-stat">
-            <div class="pace-stat-label">Daily Limit</div>
-            <div class="pace-stat-val" id="limit-daily-val">₵0.00</div>
-          </div>
-          <div class="pace-stat">
-            <div class="pace-stat-label" id="limit-balance-label">Balance</div>
-            <div class="pace-stat-val" id="limit-balance-val">₵0.00</div>
-          </div>
-          <div class="pace-stat">
-            <div class="pace-stat-label">Today</div>
-            <div class="pace-stat-val" id="limit-today-val">Day 0/0</div>
-          </div>
-        </div>
-        <div id="limit-excluded-note" style="font-size:9px;color:var(--muted);margin-bottom:8px"></div>
-        <div class="pace-track-wrap">
-          <div class="pace-today-flag" id="limit-today-flag" style="left:0%"><span class="flag-label">TODAY</span><span class="flag-arrow"></span></div>
-          <div class="pace-track" id="limit-bars"></div>
-        </div>
-        <div class="pace-legend">
-          <span><span class="dot" style="background:var(--green)"></span>on pace</span>
-          <span id="limit-days-left">— days left</span>
-          <span><span class="dot" style="background:var(--red)"></span>behind pace</span>
-        </div>
-        <div style="text-align:center;font-size:9.5px;color:var(--muted);margin-top:4px">🚩 flag = today's actual date &nbsp;·&nbsp; fill = budget used so far</div>
-        <div id="limit-message" class="pace-msg neutral"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>📊 Budget Limits <span id="budget-month-label" style="font-weight:400;color:var(--muted);font-size:9px;margin-left:4px"></span></span>
-        <button class="btn-ghost" style="font-size:10px;padding:6px 12px" onclick="openBudgetModal()">+ Set Limit</button>
-      </div>
-      <div id="budget-list"></div>
-      <div class="empty hidden" id="budget-empty">No budget limits set</div>
     </div>
 
     <div class="card" style="padding:14px 18px">
@@ -592,34 +598,6 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
       </div>
       <div class="empty hidden" id="cat-empty">No expense data this month</div>
     </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>🎁 Free Benefits</span>
-        <div style="display:flex;gap:10px;align-items:center">
-          <span style="font-size:13px;font-weight:800;color:var(--teal)" id="ov-fb-month">₵0</span>
-          <span style="font-size:9px;color:var(--muted)" id="ov-fb-all"></span>
-        </div>
-      </div>
-      <div style="background:var(--surface2);border-radius:12px;padding:12px;margin-bottom:12px">
-        <div id="fb-quick-row" style="display:none;margin-bottom:10px">
-          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);margin-bottom:6px">Repeat a past benefit</div>
-          <div id="fb-quick-chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-        </div>
-        <div class="field-row c2">
-          <input type="text" id="fb-desc" placeholder="What? (meal, ride…)">
-          <input type="text" id="fb-from" placeholder="From (person / org)">
-        </div>
-        <div class="field-row c3">
-          <select id="fb-cat"><option>Food</option><option>Transport</option><option>Accommodation</option><option>Other</option></select>
-          <input type="number" id="fb-amt" step="0.01" placeholder="Value ₵">
-          <input type="date" id="fb-date">
-        </div>
-        <button class="btn-primary" style="margin-top:4px" onclick="logBenefit()">+ Log Benefit</button>
-      </div>
-      <div id="fb-list" style="max-height:220px;overflow-y:auto;scrollbar-width:thin"></div>
-      <div class="empty hidden" id="fb-empty">No benefits logged this month</div>
-    </div>
   </div>
 
   <!-- WALLETS SCREEN -->
@@ -631,12 +609,12 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 
    <div style="display: flex; gap: 12px; margin: 16px 16px 12px;">
   <div class="nw-hero" style="flex: 1; margin: 0;" onclick="toggleBlur()">
-    <div class="nw-label">💰 Wallet Balance</div>
+    <div class="nw-label">Wallet Balance</div>
     <div class="nw-val blurred" id="wallet-balance">₵0.00</div>
     <div class="nw-sub">Cash on hand</div>
   </div>
   <div class="nw-hero" style="flex: 1; margin: 0;" onclick="toggleBlur()">
-    <div class="nw-label">📊 Net Worth</div>
+    <div class="nw-label">Net Worth</div>
     <div class="nw-val blurred" id="net-worth">₵0.00</div>
     <div class="nw-sub">+ loans owed to you</div>
   </div>
@@ -680,7 +658,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
         <span id="loans-total" style="font-size:14px;font-weight:800;color:var(--amber)">₵0</span>
       </div>
       <div id="loans-list" style="max-height:260px;overflow-y:auto;scrollbar-width:thin"></div>
-      <div class="empty hidden" id="loans-empty">No outstanding loans 🎉</div>
+      <div class="empty hidden" id="loans-empty">No outstanding loans</div>
     </div>
   </div>
 
@@ -702,37 +680,9 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 </div>
 
 <!-- MODALS -->
-<div id="limit-modal" class="modal-bg hidden">
-  <div class="modal-sheet">
-    <div class="modal-title">📉 Set Daily Spending Limit</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px">The most you want to spend per day this month. Spend less on some days and you'll bank the difference to use on others.</p>
-    <div class="field-row"><input type="number" id="limit-input" step="0.01" placeholder="Daily limit ₵ (e.g. 20)"></div>
-    <div class="modal-actions">
-      <button class="btn-primary" onclick="saveDailyLimit()">Save</button>
-      <button class="btn-ghost" onclick="closeLimitModal()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<div id="budget-modal" class="modal-bg hidden">
-  <div class="modal-sheet">
-    <div class="modal-title">📊 Set Budget Limit</div>
-    <div class="field-row">
-      <select id="b-cat">
-        <option value="">— Select Category —</option>
-      </select>
-    </div>
-    <div class="field-row"><input type="number" id="b-limit" step="0.01" placeholder="Monthly limit ₵"></div>
-    <div class="modal-actions">
-      <button class="btn-primary" onclick="saveBudget()">Save</button>
-      <button class="btn-ghost" onclick="closeBudgetModal()">Cancel</button>
-    </div>
-  </div>
-</div>
-
 <div id="cats-modal" class="modal-bg hidden">
   <div class="modal-sheet">
-    <div class="modal-title">🏷️ Manage Expense Categories</div>
+    <div class="modal-title">Manage Expense Categories</div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Remove categories you don't use — they'll no longer show up when logging expenses or setting budget limits. Past records keep their original category.</p>
     <div class="field-row" style="display:flex;gap:8px">
       <input type="text" id="new-cat-input" placeholder="New category name" style="flex:1">
@@ -746,20 +696,9 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
   </div>
 </div>
 
-<div id="daily-exclude-modal" class="modal-bg hidden">
-  <div class="modal-sheet">
-    <div class="modal-title">🚫 Exclude From Daily Limit</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Tick categories you don't want counted toward your daily spending limit — useful if you've already set a separate budget limit for them.</p>
-    <div id="daily-exclude-list" style="max-height:280px;overflow-y:auto;scrollbar-width:thin"></div>
-    <div class="modal-actions">
-      <button class="btn-primary" onclick="closeDailyExcludeModal()">Done</button>
-    </div>
-  </div>
-</div>
-
 <div id="loan-modal" class="modal-bg hidden">
   <div class="modal-sheet">
-    <div class="modal-title">💳 Log Loan Payment</div>
+    <div class="modal-title">Log Loan Payment</div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:10px" id="loan-modal-sub"></p>
     <input type="hidden" id="loan-pay-name">
     <input type="hidden" id="loan-pay-outstanding">
@@ -775,7 +714,7 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
   <div class="modal-sheet">
     <div class="modal-title">Import Data</div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:12px">Paste exported JSON. This will replace all current data.</p>
-    <textarea id="import-json" rows="5" style="resize:none;font-family:'DM Mono',monospace;font-size:11px" placeholder="Paste JSON here…"></textarea>
+    <textarea id="import-json" rows="5" style="resize:none;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:11px" placeholder="Paste JSON here…"></textarea>
     <div id="import-err" class="hidden" style="font-size:10px;color:var(--red);margin-top:6px"></div>
     <div class="modal-actions">
       <button class="btn-primary" onclick="doImport()">Import</button>
@@ -785,16 +724,13 @@ html[data-theme="grey"] .card, html[data-theme="grey"] .metric-box { box-shadow:
 </div>
 
 <script>
-function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='grey'?'#222222':'#0C0F1A');}
-function toggleTheme(){var n=document.documentElement.getAttribute('data-theme')==='grey'?'blue':'grey';try{localStorage.setItem('hub_theme',n);}catch(e){}applyTheme(n);toast(n==='grey'?'Grey theme':'Blue theme');}
-(function(){var t='blue';try{t=localStorage.getItem('hub_theme')||'blue';}catch(e){}applyTheme(t);})();
 const DB_KEY='hub_finapp_db', FB_KEY='hub_finapp_fb', DAILY_LIMIT_KEY='hub_finapp_daily_limits', BUDGETS_KEY='hub_finapp_budgets', QUICK_KEY='hub_finapp_quick', WALLET_KEY='hub_finapp_wallets', PIN_KEY='hub_finapp_pin';
 let db=JSON.parse(localStorage.getItem(DB_KEY))||[];
 let fbDb=JSON.parse(localStorage.getItem(FB_KEY))||[];
 let dailyLimits=JSON.parse(localStorage.getItem(DAILY_LIMIT_KEY))||{};
 let budgetsDb=JSON.parse(localStorage.getItem(BUDGETS_KEY))||[];
 let quickDb=JSON.parse(localStorage.getItem(QUICK_KEY))||[];
-const DEFAULT_WALLETS=[{name:'Cash',color:'#F59E0B'},{name:'MoMo',color:'#6366F1'},{name:'Stanbic',color:'#818CF8'},{name:'Ecobank',color:'#10B981'},{name:'Other',color:'#0EA5E9'}];
+const DEFAULT_WALLETS=[{name:'Cash',color:'#F59E0B'},{name:'MoMo',color:'#6366F1'},{name:'Stanbic',color:'#A1A1A6'},{name:'Ecobank',color:'#10B981'},{name:'Other',color:'#0EA5E9'}];
 let walletsDb=JSON.parse(localStorage.getItem(WALLET_KEY))||DEFAULT_WALLETS;
 let viewDate=new Date(), activeTab='all', activeWallet='all', isBlurred=true, currentScreen='log';
 
@@ -812,7 +748,7 @@ const DAILY_EXCLUDE_KEY='hub_finapp_daily_exclude';
 let excludedDailyCats=JSON.parse(localStorage.getItem(DAILY_EXCLUDE_KEY))||[];
 const saveExcludedCats=()=>localStorage.setItem(DAILY_EXCLUDE_KEY,JSON.stringify(excludedDailyCats));
 const getWalletColors=()=>Object.fromEntries(walletsDb.map(w=>[w.name,w.color]));
-const WALLET_COLORS_STATIC={MoMo:'#6366F1',Stanbic:'#818CF8',Ecobank:'#10B981',Cash:'#F59E0B',Other:'#0EA5E9'};
+const WALLET_COLORS_STATIC={MoMo:'#6366F1',Stanbic:'#A1A1A6',Ecobank:'#10B981',Cash:'#F59E0B',Other:'#0EA5E9'};
 const CAT_COLORS=['#6366F1','#8B5CF6','#EC4899','#F59E0B','#10B981','#3B82F6','#EF4444','#14B8A6','#F97316','#A855F7','#06B6D4','#84CC16'];
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -926,7 +862,7 @@ function renderLedger(){
     const prefix=isExp?'−':isInc?'+':'';
     const isOverdue=e.isRecurring&&!thisMonthLogged.has(e.desc+'|'+e.wallet)&&new Date(e.date).getMonth()!==now.getMonth();
     const tags=(e.isTransfer?'<span class="tag tag-transfer">transfer</span>':'')+(e.isRecurring?'<span class="tag tag-recurring">recurring</span>':'')+(e.type==='lend'||e.type==='repay'||e.type==='writeoff'?'<span class="tag tag-loan">loan</span>':'')+(isOverdue?'<span class="tag tag-overdue">overdue</span>':'');
-    return `<div class="ledger-item"><div style="flex:1;min-width:0"><div class="ledger-desc">${esc(e.desc)}</div><div class="ledger-meta">${e.date.replace(/-/g,'/')} · ${esc(e.cat||'')}${tags}</div></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><div class="ledger-amt" style="color:${color}">${prefix}${fmt(e.amt)}</div><button class="btn-danger" style="color:rgba(91,110,245,0.4)" onclick="openEdit(${e.id})">✎</button><button class="btn-danger" onclick="deleteEntry(${e.id})">✕</button></div></div>`;
+    return `<div class="ledger-item"><div style="flex:1;min-width:0"><div class="ledger-desc">${esc(e.desc)}</div><div class="ledger-meta">${e.date.replace(/-/g,'/')} · ${esc(e.cat||'')}${tags}</div></div><div style="display:flex;align-items:center;gap:4px;flex-shrink:0"><div class="ledger-amt" style="color:${color}">${prefix}${fmt(e.amt)}</div><button class="btn-danger" style="color:rgba(209,209,214,0.4)" onclick="openEdit(${e.id})">✎</button><button class="btn-danger" onclick="deleteEntry(${e.id})">✕</button></div></div>`;
   }).join('');
 }
 
@@ -955,7 +891,6 @@ function toggleBlur(){
 }
 
 function renderOverview(){
-  renderDailyTracker();renderBudgets();
   const monthly=db.filter(mf);
   const income=monthly.filter(e=>e.type==='income'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
   const expense=monthly.filter(e=>e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
@@ -973,7 +908,7 @@ function renderOverview(){
   effBar.style.width=Math.min(100,Math.abs(eff))+'%';
   effBar.style.background=effNeg?'var(--red)':'var(--accent)';
   effNote.innerText=income<=0&&expense>0?'No income recorded this month, so you are spending from savings':(effNeg?`You spent ${fmt(expense-income)} more than you earned this month`:'Percentage of income retained this month');
-  renderCatChart();renderTrend();renderVelocity();renderBenefitsList();
+  renderCatChart();renderTrend();renderVelocity();
 }
 
 function renderCatChart(){
@@ -1033,40 +968,6 @@ function renderVelocity(){
   document.getElementById('vel-today').innerText=todaySpend>0?`Today ${fmt(todaySpend)}`:'';
   document.getElementById('velocity-bars').innerHTML=days.map(d=>`<div class="vel-bar-col"><div class="vel-bar" style="height:${Math.max(4,(d.val/maxVal)*88)}px;background:${d.isToday?'var(--purple)':d.val===0?'rgba(20,184,166,0.3)':'var(--accent)'};" data-val="${d.val===0?'FREE':fmt(d.val)}"></div><span class="vel-label" style="color:${d.isToday?'var(--purple)':'var(--muted)'}">${d.label}</span></div>`).join('');
 }
-
-function logBenefit(){
-  const desc=document.getElementById('fb-desc').value.trim();
-  const from=document.getElementById('fb-from').value.trim();
-  const cat=document.getElementById('fb-cat').value;
-  const amt=parseFloat(document.getElementById('fb-amt').value);
-  const date=document.getElementById('fb-date').value;
-  if(!amt||amt<=0||!date){toast('Enter amount and date');return;}
-  fbDb.push({id:Date.now(),desc:desc||cat,from,cat,amt,date});
-  saveFb();
-  document.getElementById('fb-desc').value='';
-  document.getElementById('fb-from').value='';
-  document.getElementById('fb-amt').value='';
-  renderBenefitsList();toast('Benefit logged ✓');
-}
-
-function renderBenefitsList(){
-  const m=viewDate.getMonth(),y=viewDate.getFullYear();
-  const monthFb=fbDb.filter(x=>{const[fy,fm]=x.date.split('-');return parseInt(fm)-1===m&&parseInt(fy)===y;});
-  const allTotal=fbDb.reduce((s,x)=>s+x.amt,0);
-  const monthTotal=monthFb.reduce((s,x)=>s+x.amt,0);
-  document.getElementById('ov-fb-month').innerText=fmt(monthTotal);
-  document.getElementById('ov-fb-all').innerText='All: '+fmt(allTotal);
-  const list=document.getElementById('fb-list');
-  const empty=document.getElementById('fb-empty');
-  if(!monthFb.length){list.innerHTML='';empty.classList.remove('hidden');return;}
-  empty.classList.add('hidden');
-  const icons={Food:'🍽️',Transport:'🚌',Accommodation:'🏠',Other:'🎁'};
-  const bgC={Food:'rgba(16,185,129,0.13)',Transport:'rgba(99,102,241,0.13)',Accommodation:'rgba(245,158,11,0.13)',Other:'rgba(139,92,246,0.13)'};
-  list.innerHTML=monthFb.sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="benefit-item"><div class="benefit-icon" style="background:${bgC[x.cat]||bgC.Other}">${icons[x.cat]||'🎁'}</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600">${esc(x.desc)}</div><div style="font-size:10px;color:var(--muted)">${x.from?'from '+esc(x.from)+' · ':''} ${x.date.replace(/-/g,'/')}</div></div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--teal);font-weight:500;flex-shrink:0">${fmt(x.amt)}</div><button class="btn-danger" onclick="deleteBenefit(${x.id})">✕</button></div>`).join('');
-  renderBenefitQuickPicks();
-}
-
-function deleteBenefit(id){if(!confirm('Delete this benefit record?'))return;fbDb=fbDb.filter(x=>x.id!==id);saveFb();renderBenefitsList();toast('Removed');}
 
 function openLimitModal(){
   document.getElementById('limit-input').value=dailyLimits[ymKey(viewDate)]||'';
@@ -1178,7 +1079,7 @@ function renderDailyTracker(){
         : `Even spending ₵0 for the remaining ${remainingDays} day${remainingDays>1?'s':''} won't fully recover it — try to cut back where you can.`);
     } else {
       msgEl.className='pace-msg '+(running>=0?'good':'bad');
-      msgEl.innerText=(running>=0?`🎉 You finished the month ${fmt(running)} under budget.`:`You went ${fmt(Math.abs(running))} over budget this month.`);
+      msgEl.innerText=(running>=0?`You finished the month ${fmt(running)} under budget.`:`You went ${fmt(Math.abs(running))} over budget this month.`);
     }
   }
 }
@@ -1336,7 +1237,7 @@ function renderWallets(){
   const nwEl=document.getElementById('net-worth');
   nwEl.innerText=(netWorth<0?'−':'')+fmt(netWorth);
   nwEl.style.color=netWorth>=0?'var(--green)':'var(--red)';
-  document.getElementById('wallet-list').innerHTML=balances.map(b=>`<div class="wallet-row"><div class="wallet-dot" style="background:${WALLET_COLORS[b.name]||'#64748B'}"></div><div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${b.name}</div><div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:${b.bal>=0?'var(--text)':'var(--red)'}">${b.bal<0?'−':''}${fmt(b.bal)}</div></div>`).join('');
+  document.getElementById('wallet-list').innerHTML=balances.map(b=>`<div class="wallet-row"><div class="wallet-dot" style="background:${WALLET_COLORS[b.name]||'#64748B'}"></div><div style="flex:1;font-size:13px;font-weight:600;margin-left:10px">${b.name}</div><div style="font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:13px;font-weight:500;color:${b.bal>=0?'var(--text)':'var(--red)'}">${b.bal<0?'−':''}${fmt(b.bal)}</div></div>`).join('');
   const positives=balances.filter(b=>b.bal>0);
   const totalPos=positives.reduce((s,b)=>s+b.bal,0);
   const asvg=document.getElementById('asset-donut');
@@ -1365,7 +1266,7 @@ function renderWallets(){
   document.getElementById('loans-total').innerText=fmt(totalLoans);
   if(!outstanding.length){loansEl.innerHTML='';loansEmpty.classList.remove('hidden');return;}
   loansEmpty.classList.add('hidden');
-  loansEl.innerHTML=outstanding.map(([name,amt])=>`<div class="loan-row"><div><div style="font-size:13px;font-weight:600">${esc(name)}</div><div style="font-size:10px;color:var(--muted)">Outstanding</div></div><div style="display:flex;align-items:center;gap:8px"><div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--amber);font-weight:500">${fmt(amt)}</div><button class="btn-ghost" style="font-size:10px;padding:6px 9px" onclick="openLoanPayment('${esc(name)}',${amt})">Log Payment</button><button class="btn-ghost" style="font-size:10px;padding:6px 9px;color:rgba(244,63,94,0.7);border-color:rgba(244,63,94,0.18)" onclick="cancelDebt('${esc(name)}',${amt})">Cancel Debt</button></div></div>`).join('');
+  loansEl.innerHTML=outstanding.map(([name,amt])=>`<div class="loan-row"><div><div style="font-size:13px;font-weight:600">${esc(name)}</div><div style="font-size:10px;color:var(--muted)">Outstanding</div></div><div style="display:flex;align-items:center;gap:8px"><div style="font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:13px;color:var(--amber);font-weight:500">${fmt(amt)}</div><button class="btn-ghost" style="font-size:10px;padding:6px 9px" onclick="openLoanPayment('${esc(name)}',${amt})">Log Payment</button><button class="btn-ghost" style="font-size:10px;padding:6px 9px;color:rgba(244,63,94,0.7);border-color:rgba(244,63,94,0.18)" onclick="cancelDebt('${esc(name)}',${amt})">Cancel Debt</button></div></div>`).join('');
 }
 
 function openLoanPayment(name,outstanding){
@@ -1448,7 +1349,8 @@ function dismissReminder(){try{localStorage.setItem('hub_reminder_dismissed',loc
 function reminderLogNow(){document.getElementById('f-date').value=localToday();const a=document.getElementById('f-amt');a.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>a.focus(),350);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateReminder();});
 
-function renderAll(){
+function setLogDate(){const el=document.getElementById('log-date');if(el)el.innerText=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function renderAll(){setLogDate();
   renderLedger();renderQuick();updateReminder();
   if(currentScreen==='overview')renderOverview();
   if(currentScreen==='wallets')renderWallets();
@@ -1614,7 +1516,7 @@ function updatePinDots(containerId,count){
 
 function openPinSetup(){
   pinSetupBuffer='';pinSetupStep=0;pinSetupFirst='';
-  document.getElementById('pin-setup-title').innerText= localStorage.getItem(PIN_KEY)?'🔐 Change PIN':'🔐 Set PIN';
+  document.getElementById('pin-setup-title').innerText= localStorage.getItem(PIN_KEY)?'Change PIN':'Set PIN';
   document.getElementById('pin-setup-sub').innerText='Enter a new 4-digit PIN.';
   document.getElementById('pin-setup-err').innerText='';
   updatePinDots('pin-setup-dots',0);
@@ -1650,39 +1552,10 @@ function handlePinSetupFull(){
   }
 }
 
-// ── FREE BENEFIT REPEAT ──────────────────────────────────────────────────────
-function renderBenefitQuickPicks(){
-  const seen=new Map();
-  fbDb.slice().reverse().forEach(x=>{
-    const key=x.desc+'|'+x.from+'|'+x.cat;
-    if(!seen.has(key))seen.set(key,x);
-  });
-  const unique=[...seen.values()].slice(0,8);
-  const row=document.getElementById('fb-quick-row');
-  const chips=document.getElementById('fb-quick-chips');
-  if(!unique.length){row.style.display='none';return;}
-  row.style.display='block';
-  chips.innerHTML=unique.map(x=>`<div class="quick-chip" style="font-size:10px;padding:5px 10px" onclick="repeatBenefit(${x.id})">${esc(x.desc)}${x.from?' · '+esc(x.from):''}</div>`).join('');
-}
-
-function repeatBenefit(id){
-  const x=fbDb.find(b=>b.id===id);if(!x)return;
-  document.getElementById('fb-desc').value=x.desc;
-  document.getElementById('fb-from').value=x.from||'';
-  document.getElementById('fb-cat').value=x.cat;
-  document.getElementById('fb-amt').value=x.amt;
-  document.getElementById('fb-date').value=new Date().toISOString().split('T')[0];
-  toast('Filled from past — adjust if needed');
-}
-
-
-
 // INIT
 document.getElementById('f-date').value=new Date().toISOString().split('T')[0];
-document.getElementById('fb-date').value=new Date().toISOString().split('T')[0];
 rebuildWalletDropdowns();
 buildCatDrop('expense');onTypeChange();renderAll();
-renderBenefitQuickPicks();
 initPin();
 </script>
 </body>

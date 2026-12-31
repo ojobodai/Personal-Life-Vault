@@ -402,6 +402,8 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
 .loan-row { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; padding: 14px 0; }
 .loan-btns { grid-column: 1 / -1; display: flex; gap: 8px; }
 .loan-btns .btn-ghost { flex: 1; white-space: nowrap; font-size: 13px; padding: 9px 10px; }
+.ov-loan-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 0.5px solid var(--border); font-size: 15px; }
+.ov-loan-row strong { font-weight: 600; color: var(--amber); }
 </style>
 </head>
 <body>
@@ -646,6 +648,11 @@ html[data-theme="light"] #pin-screen { background: var(--bg); }
           <div id="ov-eff-note" style="font-size:13px;color:var(--muted);line-height:1.45">Percentage of income retained this month</div>
         </div>
       </div>
+    </div>
+
+    <div class="card hidden" id="ov-loans-card" onclick="showScreen('wallets')" style="cursor:pointer">
+      <div class="card-title"><span>Outstanding Loans</span><strong id="ov-loans-total" style="color:var(--amber)">₵0</strong></div>
+      <div id="ov-loans-list"></div>
     </div>
 
     <div class="card">
@@ -1081,6 +1088,7 @@ function toggleBlur(){
 }
 
 function renderOverview(){
+  renderOverviewLoans();
   const monthly=db.filter(mf);
   const income=monthly.filter(e=>e.type==='income'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
   const expense=monthly.filter(e=>e.type==='expense'&&!e.isTransfer).reduce((s,e)=>s+e.amt,0);
@@ -1387,16 +1395,33 @@ function quickLogRecurring(id){
   save();toast(`Logged: ${orig.desc}`);
 }
 
+function computeLoans(){
+  const map={},wallet={};
+  const keyOf=(d,re)=>(d||'').replace(re,'').trim();
+  const items=db.filter(e=>e.type==='lend'||e.type==='repay'||e.type==='writeoff').slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+  const match=k=>{if(k in map)return k;const l=k.toLowerCase();return Object.keys(map).find(x=>x.toLowerCase()===l)||Object.keys(map).find(kk=>k.includes(kk)||kk.includes(k));};
+  items.forEach(e=>{
+    if(e.type==='lend'){const k=keyOf(e.desc,/^LENT:\s*/i);map[k]=(map[k]||0)+e.amt;wallet[k]=e.wallet;}
+    else{const k=match(keyOf(e.desc,/^(REPAY|WRITEOFF):\s*/i));if(k)map[k]=Math.max(0,map[k]-e.amt);}
+  });
+  return {map,wallet};
+}
+
+function renderOverviewLoans(){
+  const card=document.getElementById('ov-loans-card');if(!card)return;
+  const out=Object.entries(computeLoans().map).filter(([,v])=>v>0.01).sort((a,b)=>b[1]-a[1]);
+  if(!out.length){card.classList.add('hidden');return;}
+  card.classList.remove('hidden');
+  const total=out.reduce((s,[,v])=>s+v,0);
+  document.getElementById('ov-loans-total').innerText=fmt(total);
+  document.getElementById('ov-loans-list').innerHTML=out.map(([n,v])=>`<div class="ov-loan-row"><span>${esc(n)}</span><strong>${fmt(v)}</strong></div>`).join('');
+}
+
 function renderWallets(){
   const WALLET_COLORS=getWalletColors();
   const wallets=walletsDb.map(w=>w.name);
   const balances=wallets.map(w=>({name:w,bal:db.filter(e=>e.wallet===w).reduce((s,e)=>{if(e.type==='income'||e.type==='repay')return s+e.amt;if(e.type==='expense'||e.type==='lend')return s-e.amt;return s;},0)}));
-  const loanMap={},loanWallet={};
-  db.filter(e=>e.type==='lend').forEach(e=>{const k=e.desc.replace(/^LENT:\s*/i,'').trim();loanMap[k]=(loanMap[k]||0)+e.amt;loanWallet[k]=e.wallet;});
-  const matchKey=k=>{if(k in loanMap)return k;return Object.keys(loanMap).find(x=>x.toLowerCase()===k.toLowerCase())||Object.keys(loanMap).find(kk=>k.includes(kk)||kk.includes(k));};
-  db.filter(e=>e.type==='repay').forEach(e=>{const m=matchKey(e.desc.replace(/^REPAY:\s*/i,'').trim());if(m)loanMap[m]-=e.amt;});
-  db.filter(e=>e.type==='writeoff').forEach(e=>{const m=matchKey(e.desc.replace(/^WRITEOFF:\s*/i,'').trim());if(m)loanMap[m]-=e.amt;});
-  window._loanWallet=loanWallet;
+  const LN=computeLoans();const loanMap=LN.map;window._loanWallet=LN.wallet;
   const outstanding=Object.entries(loanMap).filter(([,v])=>v>0.01);
   const totalLoans=outstanding.reduce((s,[,v])=>s+v,0);
   const totalBal=balances.reduce((s,b)=>s+b.bal,0);
